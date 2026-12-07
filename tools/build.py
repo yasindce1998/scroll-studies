@@ -8,11 +8,13 @@ from importlib import import_module
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from urllib.parse import unquote, urlsplit
 
 from rebuild import block, extract
 
@@ -62,6 +64,26 @@ def editions(selection=()):
         assert len(sites) == 3 and len({site['slug'] for site in sites}) == 3, category
         for issue, site in enumerate(sites, 1):
             yield category, {**site, 'category': label, 'volume': f'{volume:02}', 'issue': f'{issue:02}'}
+
+
+def audit_catalog(tasks):
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    links = set()
+    for target in re.findall(r'\]\(([^)\s]+)\)', readme):
+        url = urlsplit(target)
+        if url.scheme or url.netloc or not url.path:
+            continue
+        path = unquote(url.path)
+        if not (ROOT / path).exists():
+            raise ValueError(f'Broken README link: {target}')
+        links.add(path)
+
+    for category, site in tasks:
+        folder = f'stories/{category}/{site["slug"]}'
+        for path in (f'{folder}/website-prompt.md', f'{folder}/reference/{SIZES[0]}'):
+            if path not in links:
+                raise ValueError(f'Missing README link: {path}')
+    print(f'README catalog: {len(tasks)} editions and {len(links)} local links verified')
 
 
 def files_for(site):
@@ -203,7 +225,7 @@ def main():
     parser.add_argument('--offline', action='store_true')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--publish', action='store_true', help='capture and publish new prompts and screenshots')
-    mode.add_argument('--audit', action='store_true', help='verify prompt checksums and source sync without Node.js')
+    mode.add_argument('--audit', action='store_true', help='verify prompt checksums, source sync, and the README catalog without Node.js')
     parser.add_argument('--site', action='append', default=[], help='limit to specific site slugs')
     args = parser.parse_args()
     if set(args.categories) - CATEGORIES.keys():
@@ -215,6 +237,12 @@ def main():
     tasks = [(category, site) for category, site in editions(args.categories) if not args.site or site['slug'] in args.site]
     if not tasks:
         parser.error('No matching editions')
+    if args.audit and not (args.categories or args.site):
+        try:
+            audit_catalog(tasks)
+        except (ValueError, OSError) as error:
+            print(error, file=sys.stderr)
+            return 1
     failed = False
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         jobs = {pool.submit(run_edition, category, site, args.browser, args.publish, args.offline, args.audit): site['slug']

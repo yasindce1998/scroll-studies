@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <!-- Match the font families available when the Linux Chromium baselines were captured. -->
+  <include>/etc/fonts/fonts.conf</include>
+  <reset-dirs/>
+  <dir>/usr/share/fonts/truetype/dejavu</dir>
+  <dir>/usr/share/fonts/truetype/ubuntu</dir>
+</fontconfig>

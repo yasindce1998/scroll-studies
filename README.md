@@ -1,5 +1,7 @@
 # Scroll / Studies
 
+[![CI](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml)
+
 36 standalone scroll-driven websites in 12 categories. Each site has four illustrated story plates, a keyboard-operable activity, and a normal-flow version for narrow, short, or reduced-motion viewports. The Markdown prompt includes the complete source, local assets, a pinned lockfile, tests, and three Chromium screenshots.
 
 | Category | Website 1 | Website 2 | Website 3 |
@@ -62,7 +64,7 @@ To verify the production build, stop the preview server, run `npx playwright ins
 Run these commands from the repository root:
 
 ```sh
-python3 tools/build.py --audit                    # Verify checksums and source sync without Node.js
+python3 tools/build.py --audit                    # Check files and catalog links without Node.js
 python3 tools/build.py --site cut-on-the-bias     # Build and test one published prompt
 python3 tools/build.py --publish fashion-textiles # Rebuild, capture, and verify one category
 ```
@@ -71,9 +73,9 @@ Without a category or `--site`, the packager checks all 36 sites. Use `--browser
 
 ## Verification
 
-All 36 prompts passed clean extraction, `npm ci`, TypeScript checking, and production builds. The package audit verified 577 embedded file checksums and confirmed that every companion lockfile and screenshot matches its embedded copy.
+[GitHub Actions](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml) runs on pull requests and pushes to `main`. The audit checks catalog links, embedded file checksums, and whether the published prompts match the authoring source and companion files. The browser jobs extract, install, type-check, and build all 36 sites before running Playwright.
 
-Chromium, Firefox, and WebKit each passed 108 Playwright tests across the collection. The suites cover six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. Chromium also matched all 108 reference screenshots.
+Chromium, Firefox, and WebKit each run 108 tests covering six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. The Chromium job also compares all 108 reference screenshots using the Linux font families used for the baselines.
 
 ## License and credits
 

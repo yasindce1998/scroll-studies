@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Package and catalog audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python3 tools/build.py --audit
+
+  browser:
+    name: Playwright (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.10.0'
+          cache: npm
+          cache-dependency-path: source/web/package-lock.json
+      - name: Install browser and system dependencies
+        working-directory: source/web
+        run: |
+          npm ci --no-audit --no-fund
+          npx --no-install playwright install --with-deps "$BROWSER"
+      - name: Install screenshot fonts
+        if: matrix.browser == 'chromium'
+        run: sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-dejavu-mono fonts-ubuntu
+      - name: Verify layouts, interactions, and references
+        run: |
+          if [[ "$BROWSER" == chromium ]]; then
+            export FONTCONFIG_FILE="$GITHUB_WORKSPACE/.github/fontconfig.xml"
+          fi
+          python3 tools/build.py --browser "$BROWSER" --jobs 2
