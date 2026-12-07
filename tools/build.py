@@ -16,6 +16,7 @@ import sys
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
+from package_portfolios import CATALOG as PORTFOLIO_CATALOG
 from rebuild import block, extract
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,24 +67,24 @@ def editions(selection=()):
             yield category, {**site, 'category': label, 'volume': f'{volume:02}', 'issue': f'{issue:02}'}
 
 
-def audit_catalog(tasks):
-    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+def audit_catalog(readme, required):
+    document = readme.read_text(encoding='utf-8')
+    targets = re.findall(r'\]\(([^)\s]+)\)', document)
+    targets += re.findall(r'''\b(?:src|href)=["']([^"']+)["']''', document)
     links = set()
-    for target in re.findall(r'\]\(([^)\s]+)\)', readme):
+    for target in targets:
         url = urlsplit(target)
         if url.scheme or url.netloc or not url.path:
             continue
-        path = unquote(url.path)
-        if not (ROOT / path).exists():
-            raise ValueError(f'Broken README link: {target}')
+        path = (readme.parent / unquote(url.path)).resolve()
+        if not path.is_relative_to(ROOT) or not path.exists():
+            raise ValueError(f'{readme.relative_to(ROOT)}: broken link to {target}')
         links.add(path)
 
-    for category, site in tasks:
-        folder = f'stories/{category}/{site["slug"]}'
-        for path in (f'{folder}/website-prompt.md', f'{folder}/reference/{SIZES[0]}'):
-            if path not in links:
-                raise ValueError(f'Missing README link: {path}')
-    print(f'README catalog: {len(tasks)} editions and {len(links)} local links verified')
+    for path in required:
+        if ROOT / path not in links:
+            raise ValueError(f'{readme.relative_to(ROOT)}: missing link to {path}')
+    print(f'{readme.relative_to(ROOT)}: {len(links)} local links verified')
 
 
 def files_for(site):
@@ -239,7 +240,12 @@ def main():
         parser.error('No matching editions')
     if args.audit and not (args.categories or args.site):
         try:
-            audit_catalog(tasks)
+            stories = [f'stories/{category}/{site["slug"]}/{name}' for category, site in tasks
+                       for name in ('website-prompt.md', f'reference/{SIZES[0]}')]
+            portfolios = [f'portfolios/{role}/{name}' for role in PORTFOLIO_CATALOG
+                          for name in ('website-prompt.md', f'reference/{SIZES[1]}')]
+            audit_catalog(ROOT / 'README.md', stories + portfolios)
+            audit_catalog(ROOT / 'portfolios' / 'README.md', portfolios)
         except (ValueError, OSError) as error:
             print(error, file=sys.stderr)
             return 1
