@@ -476,7 +476,7 @@ th, td { text-align: left; border-bottom: 1px solid var(--rule); padding: .35rem
 ```
 
 ## File: `tests/story.spec.mjs`
-SHA-256: `e34d8717bc2a2af581d7524914e1951cb8598b7a9ddfec6e0300ae71ce15775e`
+SHA-256: `32d552818daaf5464462b3475860e7e1e0b878ecd0e3390895edf505c266bc7b`
 
 ```javascript
 import { readFileSync } from 'node:fs';
@@ -542,8 +542,10 @@ test('six viewports, reduced motion, navigation and local assets', async ({ page
   await expect(page.locator('.stage')).toBeHidden();
   await expect(page.getByRole('heading', { name: frames.at(-1), exact: true })).toBeVisible();
   await page.goto('/');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
   await page.getByRole('navigation').getByRole('link', { name: 'Try it' }).click();

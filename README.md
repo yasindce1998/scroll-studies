@@ -1,8 +1,36 @@
-# Scroll / Studies
+<p align="center">
+  <img src=".github/scroll-studies.svg" alt="Scroll / Studies logo" width="116" height="116">
+</p>
 
-[![CI](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml)
+<h1 align="center">Scroll / Studies</h1>
 
-36 standalone scroll-driven websites in 12 categories. Each site has four illustrated story plates, a keyboard-operable activity, and a normal-flow version for narrow, short, or reduced-motion viewports. The Markdown prompt includes the complete source, local assets, a pinned lockfile, tests, and three Chromium screenshots.
+<p align="center"><strong>Follow a story. Try it yourself. Rebuild the site.</strong></p>
+<p align="center">47 standalone websites: 36 illustrated editorial stories and 11 interactive developer portfolios.</p>
+
+<p align="center">
+  <a href="https://github.com/yasindce1998/scroll-studies"><img alt="Star Scroll / Studies on GitHub" src="https://img.shields.io/github/stars/yasindce1998/scroll-studies?style=for-the-badge&amp;logo=github&amp;label=Stars&amp;color=5546ab"></a>
+  <a href="https://github.com/yasindce1998/scroll-studies/fork"><img alt="Fork Scroll / Studies on GitHub" src="https://img.shields.io/badge/Fork%20on%20GitHub-242450?style=for-the-badge&amp;logo=github"></a>
+  <a href="https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml"><img alt="GitHub Actions CI status" src="https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+</p>
+
+<p align="center">
+  <a href="#editorial-stories">Browse stories</a> ·
+  <a href="#developer-portfolios">Browse portfolios</a> ·
+  <a href="#rebuild-a-site">Rebuild a site</a>
+</p>
+
+## Start here
+
+| Editorial story | Developer portfolio |
+| :--- | :--- |
+| [![Desktop scene from Cut on the Bias](stories/fashion-textiles/cut-on-the-bias/reference/1440x900-scene.png)](stories/fashion-textiles/cut-on-the-bias/website-prompt.md) | [![Desktop scene from One Click, End to End](portfolios/full-stack/reference/1440x900-scene.png)](portfolios/full-stack/website-prompt.md) |
+| **[Cut on the Bias](stories/fashion-textiles/cut-on-the-bias/website-prompt.md)** · See how cutting across the grain changes the way cloth falls. | **[One Click, End to End](portfolios/full-stack/website-prompt.md)** · Follow one booking from the browser to a local SQLite database. |
+
+Every rebuild prompt includes the complete source, local artwork, a pinned lockfile, executable checks, and three reference screenshots. The sites adapt their scroll scenes for narrow screens and reduced motion, and their activities work with a keyboard.
+
+## Editorial stories
+
+36 editions across 12 subjects, each with four illustrated story plates and a hands-on activity.
 
 | Category | Website 1 | Website 2 | Website 3 |
 | --- | --- | --- | --- |
@@ -21,7 +49,8 @@
 
 The data journalism editions include readable tables and source links to NYC Planning, NYC Health, and Bureau of Labor Statistics data via FRED. Music editions synthesize their audio in the browser after the visitor starts playback.
 
-## Screenshot previews
+<details>
+<summary>View all 36 editorial screenshot previews</summary>
 
 These links open the desktop hero for each edition. The same `reference/` folder contains the desktop scroll scene and the mobile activity.
 
@@ -40,9 +69,29 @@ These links open the desktop hero for each edition. The same `reference/` folder
 | History & Archaeology | [Below the Trench](stories/history-archaeology/below-the-trench/reference/1440x900-hero.png) | [A Vessel in Pieces](stories/history-archaeology/a-vessel-in-pieces/reference/1440x900-hero.png) | [The Long Platform](stories/history-archaeology/the-long-platform/reference/1440x900-hero.png) |
 | Data Journalism | [The Rent Divide](stories/data-journalism/the-rent-divide/reference/1440x900-hero.png) | [Where the Shade Ends](stories/data-journalism/where-the-shade-ends/reference/1440x900-hero.png) | [The Price of a Basket](stories/data-journalism/the-price-of-a-basket/reference/1440x900-hero.png) |
 
+</details>
+
+## Developer portfolios
+
+11 editable sample portfolios from the original ScrollTide collection. Each pairs a role-specific case study with a working demo. Use `src/content.ts` in the rebuilt site to make the identity, projects, and contact details your own. See the [portfolio guide](portfolios/README.md) for rebuild and maintenance details.
+
+| Role | Rebuild prompt | Desktop scene |
+| :--- | :--- | :--- |
+| Frontend Developer | [Under the UI](portfolios/frontend/website-prompt.md) | [Preview](portfolios/frontend/reference/1440x900-scene.png) |
+| Backend Developer | [The Life of a Request](portfolios/backend/website-prompt.md) | [Preview](portfolios/backend/reference/1440x900-scene.png) |
+| DevOps Engineer | [Release Line](portfolios/devops/website-prompt.md) | [Preview](portfolios/devops/reference/1440x900-scene.png) |
+| Cybersecurity Analyst | [The Incident Timeline](portfolios/cybersecurity/website-prompt.md) | [Preview](portfolios/cybersecurity/reference/1440x900-scene.png) |
+| UI/UX Designer | [Designed in Iterations](portfolios/ui-ux/website-prompt.md) | [Preview](portfolios/ui-ux/reference/1440x900-scene.png) |
+| QA / Test Automation Engineer | [Catch It Before Release](portfolios/qa/website-prompt.md) | [Preview](portfolios/qa/reference/1440x900-scene.png) |
+| Full-Stack Developer | [One Click, End to End](portfolios/full-stack/website-prompt.md) | [Preview](portfolios/full-stack/reference/1440x900-scene.png) |
+| Mobile App Developer | [Offline First](portfolios/mobile/website-prompt.md) | [Preview](portfolios/mobile/reference/1440x900-scene.png) |
+| Data Engineer | [From Raw to Reliable](portfolios/data/website-prompt.md) | [Preview](portfolios/data/reference/1440x900-scene.png) |
+| AI/ML Engineer | [Inside the Prediction](portfolios/ai-ml/website-prompt.md) | [Preview](portfolios/ai-ml/reference/1440x900-scene.png) |
+| Site Reliability Engineer | [The Outage Clock](portfolios/sre/website-prompt.md) | [Preview](portfolios/sre/reference/1440x900-scene.png) |
+
 ## Rebuild a site
 
-From a local clone, using Python 3.10+, Node 26.10.0, and npm 11.19.1:
+From a local clone, using Python 3.10+, Node 26.10.0, and npm 11.19.1. The same extractor works with any prompt in either collection:
 
 ```sh
 python3 tools/rebuild.py stories/fashion-textiles/cut-on-the-bias/website-prompt.md rebuilds/cut-on-the-bias
@@ -58,24 +107,27 @@ To verify the production build, stop the preview server, run `npx playwright ins
 ## Maintain the collection
 
 - [`stories/`](stories/) holds the published Markdown prompts, lockfiles, and screenshots, grouped by category.
-- [`source/editions/`](source/editions/) holds the story copy, illustration definitions, and activity settings. [`source/web/`](source/web/) holds the shared React runtime, styles, dependency lockfile, and Playwright tests. [`source/assets/`](source/assets/) holds source media.
+- [`portfolios/`](portfolios/) holds the published developer portfolio prompts, lockfiles, and screenshots.
+- [`source/editions/`](source/editions/) holds story copy, illustration definitions, and activity settings. [`source/web/`](source/web/) holds the editorial runtime, styles, and tests; [`source/assets/`](source/assets/) holds source media. [`source/portfolios/`](source/portfolios/) holds the portfolio authoring files.
 - [`tools/`](tools/) contains the packager and the standalone prompt extractor.
 
 Run these commands from the repository root:
 
 ```sh
-python3 tools/build.py --audit                    # Check files and catalog links without Node.js
-python3 tools/build.py --site cut-on-the-bias     # Build and test one published prompt
-python3 tools/build.py --publish fashion-textiles # Rebuild, capture, and verify one category
+python3 tools/build.py --audit                     # Audit story packages and both catalogs
+python3 tools/verify_portfolios.py --audit          # Audit portfolio packages
+python3 tools/build.py --site cut-on-the-bias      # Build and test one story
+python3 tools/verify_portfolios.py frontend       # Build and test one portfolio
+python3 tools/build.py --publish fashion-textiles  # Capture and verify one story category
 ```
 
-Without a category or `--site`, the packager checks all 36 sites. Use `--browser firefox` or `--browser webkit` to verify another engine, and `--offline` with a populated npm cache. To install Playwright browsers for these commands, run `npm ci` and `npx playwright install chromium firefox webkit` in `source/web/` first.
+Both verification tools default to their full collections. Use `--browser firefox` or `--browser webkit` to select another engine, and `--offline` with a populated npm cache. To install Playwright browsers, run `npm ci` and `npx playwright install chromium firefox webkit` in `source/web/` first.
 
 ## Verification
 
-[GitHub Actions](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml) runs on pull requests and pushes to `main`. The audit checks catalog links, embedded file checksums, and whether the published prompts match the authoring source and companion files. The browser jobs extract, install, type-check, and build all 36 sites before running Playwright.
+[GitHub Actions](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml) runs on pull requests and pushes to `main`. The audit checks catalog links, embedded file checksums, and whether the published prompts match the authoring source and companion files. The browser jobs extract, install, type-check, and build all 47 sites before running Playwright.
 
-Chromium, Firefox, and WebKit each run 108 tests covering six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. The Chromium job also compares all 108 reference screenshots using the Linux font families used for the baselines.
+Chromium, Firefox, and WebKit each run 154 tests covering six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. Chromium also compares all 141 reference screenshots using the Linux fonts used for the baselines.
 
 ## License and credits
 

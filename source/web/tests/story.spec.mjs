@@ -61,8 +61,10 @@ test('six viewports, reduced motion, navigation and local assets', async ({ page
   await expect(page.locator('.stage')).toBeHidden();
   await expect(page.getByRole('heading', { name: frames.at(-1), exact: true })).toBeVisible();
   await page.goto('/');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeVisible();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#main$/);
   await page.getByRole('navigation').getByRole('link', { name: 'Try it' }).click();
