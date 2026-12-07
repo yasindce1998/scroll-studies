@@ -2202,7 +2202,7 @@ test('role-specific demo behavior', async ({ page, request }) => {
 ```
 
 ## File: `tests/behavior.mjs`
-SHA-256: `590c0c7c1a6bf4254296e173563e28305ef7cbe131a901fe67407b98c7cb1a66`
+SHA-256: `0ecfd774505cd3186ce83d577055f96a8ac55a34286e1b1f2e1f74ad4695c06b`
 
 ```javascript
 import { expect } from '@playwright/test';
@@ -2280,16 +2280,21 @@ export async function demo(page) {
   await expect(editor(page)).toHaveValue(original);
   await expectReceipt(page, { device: original, remote: original, revision: 1, pending: 0 });
 
-  await page.addInitScript(() => {
-    indexedDB.open = () => { throw new Error('Test: storage unavailable'); };
+  const context = page.context();
+  // Install the fault before creating the page so it applies on the first navigation.
+  await context.addInitScript(() => {
+    Object.defineProperty(IDBFactory.prototype, 'open', {
+      value() { throw new Error('Test: storage unavailable'); },
+    });
   });
-  await page.reload();
-  await expect(status(page)).toContainText('Device storage is unavailable');
-  await editor(page).fill(edited);
-  await save(page).click();
-  await expect(status(page)).toContainText('Device storage did not confirm');
-  await expect(editor(page)).toHaveValue(edited);
-  await expectReceipt(page, { device: original, remote: original, revision: 1, pending: 0 });
+  const blockedPage = await context.newPage();
+  await blockedPage.goto(page.url());
+  await expect(status(blockedPage)).toContainText('Device storage is unavailable');
+  await editor(blockedPage).fill(edited);
+  await save(blockedPage).click();
+  await expect(status(blockedPage)).toContainText('Device storage did not confirm');
+  await expect(editor(blockedPage)).toHaveValue(edited);
+  await expectReceipt(blockedPage, { device: original, remote: original, revision: 1, pending: 0 });
 }
 
 export async function mobileState(page) {
