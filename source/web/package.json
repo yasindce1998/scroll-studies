@@ -1,0 +1,23 @@
+{
+  "name": "scroll-studies-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26.10.0" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "lint": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "playwright test",
+    "capture": "playwright test --update-snapshots=all"
+  },
+  "dependencies": { "react": "19.2.6", "react-dom": "19.2.6" },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}
