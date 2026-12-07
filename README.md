@@ -8,6 +8,7 @@
 <p align="center">47 standalone websites: 36 illustrated editorial stories and 11 interactive developer portfolios.</p>
 
 <p align="center">
+  <a href="https://yasindce1998.github.io/scroll-studies/"><img alt="Explore live demos" src="https://img.shields.io/badge/Explore%20live%20demos-5546ab?style=for-the-badge"></a>
   <a href="https://github.com/yasindce1998/scroll-studies"><img alt="Star Scroll / Studies on GitHub" src="https://img.shields.io/github/stars/yasindce1998/scroll-studies?style=for-the-badge&amp;logo=github&amp;label=Stars&amp;color=5546ab"></a>
   <a href="https://github.com/yasindce1998/scroll-studies/fork"><img alt="Fork Scroll / Studies on GitHub" src="https://img.shields.io/badge/Fork%20on%20GitHub-242450?style=for-the-badge&amp;logo=github"></a>
   <a href="https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml"><img alt="GitHub Actions CI status" src="https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml/badge.svg?branch=main"></a>
@@ -20,6 +21,8 @@
 </p>
 
 ## Start here
+
+[Explore the live gallery](https://yasindce1998.github.io/scroll-studies/) to search by title, subject, or role, try 46 demos without installing anything, or download any of the 47 projects as a ready-to-edit ZIP. **One Click, End to End** uses Node and SQLite; its [local quickstart](https://yasindce1998.github.io/scroll-studies/#run-full-stack) walks you through running the real booking API.
 
 | Editorial story | Developer portfolio |
 | :--- | :--- |
@@ -91,6 +94,8 @@ These links open the desktop hero for each edition. The same `reference/` folder
 
 ## Rebuild a site
 
+The shortest route is **Download source** in the [gallery](https://yasindce1998.github.io/scroll-studies/). Unzip the project, then run `npm ci` and `npm run dev` from its folder. Each ZIP includes a quickstart and the same source, lockfile, checks, and reference screenshots as its Markdown prompt.
+
 From a local clone, using Python 3.10+, Node 26.10.0, and npm 11.19.1. The same extractor works with any prompt in either collection:
 
 ```sh
@@ -123,11 +128,15 @@ python3 tools/build.py --publish fashion-textiles  # Capture and verify one stor
 
 Both verification tools default to their full collections. Use `--browser firefox` or `--browser webkit` to select another engine, and `--offline` with a populated npm cache. To install Playwright browsers, run `npm ci` and `npx playwright install chromium firefox webkit` in `source/web/` first.
 
+To preview the gallery locally, run `python3 tools/build_gallery.py --output dist/scroll-studies`, then `python3 -m http.server 8000 --directory dist` and open `http://localhost:8000/scroll-studies/`. The builder extracts the published prompts and requires a new or empty output directory.
+
 ## Verification
 
 [GitHub Actions](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml) runs on pull requests and pushes to `main`. The audit checks catalog links, embedded file checksums, and whether the published prompts match the authoring source and companion files. The browser jobs extract, install, type-check, and build all 47 sites before running Playwright.
 
 Chromium, Firefox, and WebKit each run 154 tests covering six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. Chromium also compares all 141 reference screenshots using the Linux fonts used for the baselines.
+
+CI builds the gallery on pull requests and publishes it to GitHub Pages from `main` after the audit and browser jobs pass.
 
 ## License and credits
 
