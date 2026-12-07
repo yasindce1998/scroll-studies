@@ -57,6 +57,13 @@ jobs:
       - name: Install screenshot fonts
         if: matrix.browser == 'chromium'
         run: sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-dejavu-mono fonts-ubuntu
+      - name: Set up virtual audio output for Firefox
+        if: matrix.browser == 'firefox'
+        run: |
+          sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=playwright
+          pactl set-default-sink playwright
       - name: Verify layouts, interactions, and references
         run: |
           if [[ "$BROWSER" == chromium ]]; then
