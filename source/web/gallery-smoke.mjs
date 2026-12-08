@@ -8,13 +8,14 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   await page.goto(gallery);
-  const results = page.getByRole('status');
+  const results = page.locator('#results');
   await expect(results).toHaveText('47 sites');
   const routes = await page.locator('.card .launch:not([href^="#"])').evaluateAll(links => links.map(link => link.href));
   assert.equal(routes.length, 46);
   assert.equal(new Set(routes).size, 46);
   const downloads = page.locator('.card a[download]');
   await expect(downloads).toHaveCount(47);
+  await expect(page.getByRole('button', { name: /^Copy prompt:/ })).toHaveCount(47);
 
   await page.getByRole('combobox', { name: 'Collection', exact: true }).selectOption('portfolio');
   await expect(results).toHaveText('11 sites');
@@ -24,6 +25,32 @@ try {
   await expect(results).toContainText('No sites match');
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(results).toHaveText('47 sites');
+
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copy = page.getByRole('button', { name: 'Copy prompt: Cut on the Bias', exact: true });
+  const prompt = page.getByLabel('Open prompt: Cut on the Bias', { exact: true });
+  const copyStatus = page.locator('.card').filter({ has: copy }).getByRole('status');
+  const promptURL = new URL(await prompt.getAttribute('href'), gallery).href;
+  const response = await page.request.get(promptURL);
+  assert.equal(response.ok(), true);
+  const original = await response.text();
+  assert.match(original, /^# .*Cut on the Bias/m);
+  await copy.focus();
+  await page.keyboard.press('Enter');
+  await expect(copyStatus).toHaveText('Prompt copied to clipboard.');
+  assert.ok(await page.evaluate(async expected => await navigator.clipboard.readText() === expected, original),
+    'The clipboard should contain the complete Markdown prompt');
+  await expect(page).toHaveURL(gallery);
+
+  const abortPrompt = route => route.abort();
+  await page.route(promptURL, abortPrompt);
+  await copy.click();
+  await expect(copyStatus).toContainText('Couldn’t copy.');
+  await expect(prompt).toBeVisible();
+  await page.unroute(promptURL, abortPrompt);
+  await copy.click();
+  await expect(copyStatus).toHaveText('Prompt copied to clipboard.');
+  await expect(prompt).toBeHidden();
 
   await page.setViewportSize({ width: 320, height: 568 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
@@ -50,7 +77,7 @@ try {
   const longPlatform = routes.find(url => url.endsWith('/the-long-platform/'));
   assert.ok((await page.request.get(new URL('penn-station.jpg', longPlatform).href)).ok());
   assert.deepEqual([...errors], []);
-  console.log('Gallery filters, mobile layout, local quickstart, ZIP download, and all 46 demo routes passed.');
+  console.log('Gallery filters, prompt copying and fallback, mobile layout, local quickstart, ZIP download, and all 46 demo routes passed.');
 } finally {
   await browser.close();
 }

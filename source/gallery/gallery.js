@@ -12,6 +12,43 @@ const collections = [...document.querySelectorAll('.collection')].map(section =>
   })),
 }));
 
+function enablePromptCopy(card) {
+  const button = card.querySelector('.copy-prompt');
+  const promptLink = card.querySelector('.prompt-text');
+  const status = card.querySelector('.copy-status');
+
+  button.addEventListener('click', async () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    button.setAttribute('aria-disabled', 'true');
+    status.textContent = 'Copying prompt…';
+    try {
+      const text = fetch(promptLink.href).then(async response => {
+        if (!response.ok) throw new Error(`Prompt request failed: ${response.status}`);
+        return response.text();
+      });
+      if (navigator.clipboard.write && window.ClipboardItem) {
+        // Start the clipboard write during the click, before waiting for the network (required by Safari).
+        const blob = text.then(markdown => new Blob([markdown], { type: 'text/plain' }));
+        // The write can be refused before the browser consumes the data promise.
+        blob.catch(() => {});
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
+      } else {
+        await navigator.clipboard.writeText(await text);
+      }
+      promptLink.hidden = true;
+      status.textContent = 'Prompt copied to clipboard.';
+    } catch {
+      promptLink.hidden = false;
+      status.textContent = 'Couldn’t copy. Try again or open the prompt to copy it manually.';
+    } finally {
+      button.removeAttribute('aria-disabled');
+    }
+  });
+
+  promptLink.hidden = true;
+  button.hidden = false;
+}
+
 function update() {
   const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   for (const options of label.querySelectorAll('optgroup')) {
@@ -46,6 +83,9 @@ filters.addEventListener('reset', event => {
 });
 for (const link of document.querySelectorAll('nav a[href="#stories"], nav a[href="#portfolios"]')) {
   link.addEventListener('click', () => filters.reset());
+}
+if (navigator.clipboard) {
+  for (const card of document.querySelectorAll('.card')) enablePromptCopy(card);
 }
 toolbar.hidden = false;
 update();

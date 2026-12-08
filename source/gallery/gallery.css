@@ -73,6 +73,10 @@ button:hover { background: #eeebf7; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .8rem; margin-top: auto; font-size: .85rem; }
 .actions a { padding-block: .5rem; }
 .actions .launch { font-weight: 800; }
+.copy-prompt { padding-inline: .65rem; }
+.copy-prompt[aria-disabled="true"] { cursor: progress; }
+.copy-status { margin: 0; color: var(--muted); font-size: .85rem; }
+.copy-status:not(:empty) { margin-top: .4rem; }
 
 .quickstart { margin-block: 3rem; max-width: 48rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); background: var(--white); border-radius: .85rem; }
 .quickstart code { overflow-wrap: anywhere; }

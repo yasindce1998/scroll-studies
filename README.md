@@ -24,6 +24,8 @@
 
 [Explore the live gallery](https://yasindce1998.github.io/scroll-studies/) to search by title, subject, or role, try 46 demos without installing anything, or download any of the 47 projects as a ready-to-edit ZIP. **One Click, End to End** uses Node and SQLite; its [local quickstart](https://yasindce1998.github.io/scroll-studies/#run-full-stack) walks you through running the real booking API.
 
+Choose **Copy prompt** on any gallery card to copy the complete Markdown rebuild prompt to your clipboard.
+
 | Editorial story | Developer portfolio |
 | :--- | :--- |
 | [![Desktop scene from Cut on the Bias](stories/fashion-textiles/cut-on-the-bias/reference/1440x900-scene.png)](stories/fashion-textiles/cut-on-the-bias/website-prompt.md) | [![Desktop scene from One Click, End to End](portfolios/full-stack/reference/1440x900-scene.png)](portfolios/full-stack/website-prompt.md) |

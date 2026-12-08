@@ -47,6 +47,10 @@ class Entry:
     def prompt(self):
         return f'{REPOSITORY}/blob/main/{self.path}/website-prompt.md'
 
+    @property
+    def prompt_text(self):
+        return f'prompts/{self.slug}.txt'
+
 
 def catalog():
     stories = [Entry(PurePosixPath('stories', category, site['slug']), site['title'],
@@ -99,7 +103,9 @@ The tests start their own preview server. Screenshot comparisons use Linux Chrom
 def package_entry(entry, output, offline):
     with TemporaryDirectory(prefix=f'gallery-{entry.slug}-') as directory:
         project = Path(directory) / entry.slug
-        extract(ROOT / entry.path / 'website-prompt.md', project)
+        prompt = ROOT / entry.path / 'website-prompt.md'
+        extract(prompt, project)
+        shutil.copyfile(prompt, output / entry.prompt_text)
         shutil.copyfile(project / 'reference' / SIZES[0], output / entry.preview)
         (project / 'README.md').write_text(quickstart(entry), encoding='utf-8')
         shutil.copyfile(ROOT / 'LICENSE', project / 'LICENSE')
@@ -131,8 +137,10 @@ def card(entry):
     <div class="actions">
       <a class="launch" href="{lead}" aria-label="{action}: {title}">{action} <span aria-hidden="true">↗</span></a>
       <a href="{entry.download}" download aria-label="Download source: {title}">Download source</a>
-      <a href="{entry.prompt}" aria-label="View prompt: {title}">View prompt</a>
+      <button class="copy-prompt" type="button" aria-label="Copy prompt: {title}" hidden>Copy prompt</button>
+      <a class="prompt-text" href="{entry.prompt_text}" aria-label="Open prompt: {title}">Open prompt</a>
     </div>
+    <p class="copy-status" role="status"></p>
   </div>
 </li>'''
 
@@ -183,6 +191,7 @@ def main():
         staging = Path(directory) / 'gallery'
         (staging / 'previews').mkdir(parents=True)
         (staging / 'downloads').mkdir()
+        (staging / 'prompts').mkdir()
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             builds = {pool.submit(package_entry, entry, staging, args.offline): entry for entry in entries}
             for build in as_completed(builds):
