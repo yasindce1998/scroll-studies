@@ -98,7 +98,7 @@ These links open the desktop hero for each edition. The same `reference/` folder
 
 The shortest route is **Download source** in the [gallery](https://yasindce1998.github.io/scroll-studies/). Unzip the project, then run `npm ci` and `npm run dev` from its folder. Each ZIP includes a quickstart and the same source, lockfile, checks, and reference screenshots as its Markdown prompt.
 
-From a local clone, using Python 3.10+, Node 26.10.0, and npm 11.19.1. The same extractor works with any prompt in either collection:
+From a local clone, using Python 3.10+ (CI runs 3.12), Node 26.10.0, and npm 11.19.1. The same extractor works with any prompt in either collection:
 
 ```sh
 python3 tools/rebuild.py stories/fashion-textiles/cut-on-the-bias/website-prompt.md rebuilds/cut-on-the-bias
@@ -112,6 +112,8 @@ npm run preview
 To verify the production build, stop the preview server, run `npx playwright install chromium` if needed, then run `npm test`. The suite starts its own local preview. Use `BROWSER=firefox npm test` or `BROWSER=webkit npm test` after installing the corresponding Playwright browser. These engines check behavior and layout; screenshot matching uses the supplied Linux Chromium baselines. If GitHub truncates a large prompt preview, use the file from your local clone or download its raw contents.
 
 ## Maintain the collection
+
+Prompts are generated from `source/`, so don't edit them by hand. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and pre-commit checklist.
 
 - [`stories/`](stories/) holds the published Markdown prompts, lockfiles, and screenshots, grouped by category.
 - [`portfolios/`](portfolios/) holds the published developer portfolio prompts, lockfiles, and screenshots.
@@ -138,7 +140,7 @@ To preview the gallery locally, run `python3 tools/build_gallery.py --output dis
 
 Chromium, Firefox, and WebKit each run 154 tests covering six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. Chromium also compares all 141 reference screenshots using the Linux fonts used for the baselines.
 
-CI builds the gallery on pull requests and publishes it to GitHub Pages from `main` after the audit and browser jobs pass.
+The audit job also runs `tools/check_rebuild.py`, which extracts all 47 prompts with `tools/rebuild.py` and confirms the checksums and lockfiles. CI builds the gallery on pull requests and smoke-tests it in Chromium, Firefox, and WebKit. It publishes the gallery to GitHub Pages from `main` after the audit, browser, and gallery jobs pass.
 
 ## License and credits
 

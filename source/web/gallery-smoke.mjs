@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
-import { chromium, expect } from '@playwright/test';
+import * as playwright from '@playwright/test';
+
+const { expect } = playwright;
 
 const gallery = process.argv[2];
 if (!gallery) throw new Error('Supply the gallery URL, including its trailing slash.');
 
-const browser = await chromium.launch();
+const name = process.env.BROWSER || 'chromium';
+if (!['chromium', 'firefox', 'webkit'].includes(name)) throw new Error(`Unsupported BROWSER: ${name}`);
+const browser = await playwright[name].launch();
 try {
   const page = await browser.newPage();
   await page.goto(gallery);
@@ -26,7 +30,8 @@ try {
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(results).toHaveText('47 sites');
 
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Only Chromium has clipboard permissions to grant; Playwright rejects them for Firefox and WebKit.
+  if (name === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   const copy = page.getByRole('button', { name: 'Copy prompt: Cut on the Bias', exact: true });
   const prompt = page.getByLabel('Open prompt: Cut on the Bias', { exact: true });
   const copyStatus = page.locator('.card').filter({ has: copy }).getByRole('status');
@@ -38,8 +43,11 @@ try {
   await copy.focus();
   await page.keyboard.press('Enter');
   await expect(copyStatus).toHaveText('Prompt copied to clipboard.');
-  assert.ok(await page.evaluate(async expected => await navigator.clipboard.readText() === expected, original),
-    'The clipboard should contain the complete Markdown prompt');
+  // WebKit does not let automation read the clipboard back, so it relies on the status message alone.
+  if (name !== 'webkit') {
+    assert.ok(await page.evaluate(async expected => await navigator.clipboard.readText() === expected, original),
+      'The clipboard should contain the complete Markdown prompt');
+  }
   await expect(page).toHaveURL(gallery);
 
   const abortPrompt = route => route.abort();
@@ -77,7 +85,7 @@ try {
   const longPlatform = routes.find(url => url.endsWith('/the-long-platform/'));
   assert.ok((await page.request.get(new URL('penn-station.jpg', longPlatform).href)).ok());
   assert.deepEqual([...errors], []);
-  console.log('Gallery filters, prompt copying and fallback, mobile layout, local quickstart, ZIP download, and all 46 demo routes passed.');
+  console.log(`[${name}] Gallery filters, prompt copying and fallback, mobile layout, local quickstart, ZIP download, and all 46 demo routes passed.`);
 } finally {
   await browser.close();
 }
