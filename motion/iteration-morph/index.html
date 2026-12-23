@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4efe3" />
+    <meta name="description" content="Robin Park, product designer. One pricing card goes through five design iterations, with critique notes at each step. Scrub the timeline to see the cost become clear." />
+    <title>Robin Park — Designed in Iterations</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-iteration="1" data-critique-open="-1" data-compare="off">
+      <header class="top">
+        <a class="logo" href="./">Robin Park</a>
+        <p class="role">Product &amp; UX design</p>
+      </header>
+
+      <section class="intro">
+        <h1>Designed in <span class="mark">Iterations<svg class="squiggle" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11 C 52 3, 104 14, 160 7 S 262 4, 296 9" /></svg></span></h1>
+        <p class="tagline">Make the cost clear before the commitment.</p>
+        <div class="stage-note" aria-live="polite">
+          <p class="kicker">Iteration <span id="num">01</span> of 05</p>
+          <p class="name" id="name">Rough draft</p>
+          <p class="detail" id="detail">A wireframe. Everything has the same weight, so nothing leads.</p>
+        </div>
+        <p class="hint">Hover a pin to read feedback · Drag the timeline or press ← → to step</p>
+      </section>
+
+      <section class="stage" id="stage" aria-label="A pricing card at five design iterations, with critique notes">
+        <div class="fit" id="fit">
+          <article class="card" id="card" role="group" aria-label="Pricing card, iteration 1 of 5">
+            <svg class="sketch" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M9 10 C 120 4, 262 14, 392 8 S 397 150, 391 292 C 270 298, 130 290, 10 296 S 5 150, 9 10 Z" /></svg>
+            <div class="card-head">
+              <span class="plan" data-q="which plan is this?">Plan name</span>
+              <span class="badge">Most teams</span>
+            </div>
+            <div class="price-row" data-q="where is the price?">
+              <span class="price">$XX</span>
+              <span class="unit"></span>
+            </div>
+            <ul class="feats" data-q="what do I actually get?">
+              <li><span class="tick" aria-hidden="true"></span><span class="ft">Feature one</span></li>
+              <li><span class="tick" aria-hidden="true"></span><span class="ft">Feature two</span></li>
+            </ul>
+            <div class="toggle" data-q="monthly or yearly?"><span class="switch" aria-hidden="true"><i></i></span><span class="tg">Billed yearly · save 20%</span></div>
+            <div class="rows">
+              <div class="row row-1" data-q="what does it cost?"><span class="k"></span><b class="v"></b></div>
+              <div class="row row-2"><span class="k"></span><b class="v"></b></div>
+              <div class="row row-3" data-q="what is due today?"><span class="k"></span><b class="v"></b></div>
+            </div>
+            <span class="btn" data-q="what happens when I press this?">Submit</span>
+            <p class="fine" data-q="is the fine print buried?">lorem ipsum dolor</p>
+          </article>
+          <div class="ghost" id="ghost" aria-hidden="true" inert></div>
+        </div>
+
+        <div class="annot">
+          <p class="card-tag" id="card-tag" aria-hidden="true">v1 · Rough draft</p>
+          <svg class="marks" aria-hidden="true">
+            <path class="hl" data-slot="0" pathLength="1" />
+            <path class="hl" data-slot="1" pathLength="1" />
+          </svg>
+          <button class="pin" type="button" data-slot="0" data-magnet="read" aria-expanded="false" aria-controls="note-0">1</button>
+          <button class="pin" type="button" data-slot="1" data-magnet="read" aria-expanded="false" aria-controls="note-1">2</button>
+          <aside class="note" id="note-0" data-slot="0" data-open="false" aria-hidden="true"><b class="nl"></b><span class="nt"></span></aside>
+          <aside class="note" id="note-1" data-slot="1" data-open="false" aria-hidden="true"><b class="nl"></b><span class="nt"></span></aside>
+        </div>
+      </section>
+
+      <div class="dock">
+        <div class="dock-head">
+          <span class="label">Timeline</span>
+          <button id="compare" class="compare" type="button" aria-pressed="false" aria-disabled="true" data-magnet="compare"><span class="box" aria-hidden="true"></span>Compare with previous</button>
+        </div>
+        <div class="track" id="track" role="slider" tabindex="0" aria-label="Iteration" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Rough draft" data-magnet="scrub">
+          <span class="rail" aria-hidden="true"></span>
+          <span class="tickmark" style="--i:0" aria-hidden="true"></span><span class="tickmark" style="--i:1" aria-hidden="true"></span><span class="tickmark" style="--i:2" aria-hidden="true"></span><span class="tickmark" style="--i:3" aria-hidden="true"></span><span class="tickmark" style="--i:4" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="knob" aria-hidden="true"></span>
+        </div>
+        <ol class="stops">
+          <li style="--i:0"><button type="button" data-stop="0" aria-label="Iteration 1: Rough draft" aria-pressed="true" data-magnet="jump"><span class="n">01</span>Rough</button></li>
+          <li style="--i:1"><button type="button" data-stop="1" aria-label="Iteration 2: Louder price" aria-pressed="false" data-magnet="jump"><span class="n">02</span>Price</button></li>
+          <li style="--i:2"><button type="button" data-stop="2" aria-label="Iteration 3: The total" aria-pressed="false" data-magnet="jump"><span class="n">03</span>Total</button></li>
+          <li style="--i:3"><button type="button" data-stop="3" aria-label="Iteration 4: Reassurance" aria-pressed="false" data-magnet="jump"><span class="n">04</span>Trust</button></li>
+          <li style="--i:4"><button type="button" data-stop="4" aria-label="Iteration 5: Honest and polished" aria-pressed="false" data-magnet="jump"><span class="n">05</span>Polish</button></li>
+        </ol>
+      </div>
+
+      <div class="cursor" id="cursor" data-state="off" aria-hidden="true">
+        <span class="ring" id="ring"></span>
+        <span class="dot" id="dot"></span>
+        <span class="sticker" id="sticker"></span>
+      </div>
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

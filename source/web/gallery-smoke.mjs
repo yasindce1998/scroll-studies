@@ -1,32 +1,42 @@
 import assert from 'node:assert/strict';
-import { chromium, expect } from '@playwright/test';
+import * as playwright from '@playwright/test';
+
+const { expect } = playwright;
 
 const gallery = process.argv[2];
 if (!gallery) throw new Error('Supply the gallery URL, including its trailing slash.');
 
-const browser = await chromium.launch();
+const name = process.env.BROWSER || 'chromium';
+if (!['chromium', 'firefox', 'webkit'].includes(name)) throw new Error(`Unsupported BROWSER: ${name}`);
+const SITES = 59;
+const LIVE = SITES - 1;
+const browser = await playwright[name].launch();
 try {
   const page = await browser.newPage();
   await page.goto(gallery);
   const results = page.locator('#results');
-  await expect(results).toHaveText('47 sites');
+  await expect(results).toHaveText(`${SITES} sites`);
   const routes = await page.locator('.card .launch:not([href^="#"])').evaluateAll(links => links.map(link => link.href));
-  assert.equal(routes.length, 46);
-  assert.equal(new Set(routes).size, 46);
+  assert.equal(routes.length, LIVE);
+  assert.equal(new Set(routes).size, LIVE);
   const downloads = page.locator('.card a[download]');
-  await expect(downloads).toHaveCount(47);
-  await expect(page.getByRole('button', { name: /^Copy prompt:/ })).toHaveCount(47);
+  await expect(downloads).toHaveCount(SITES);
+  await expect(page.getByRole('button', { name: /^Copy prompt:/ })).toHaveCount(SITES);
 
   await page.getByRole('combobox', { name: 'Collection', exact: true }).selectOption('portfolio');
   await expect(results).toHaveText('11 sites');
-  await page.getByRole('combobox', { name: 'Subject or role', exact: true }).selectOption('Frontend Developer');
+  await page.getByRole('combobox', { name: 'Subject or role', exact: true }).selectOption('portfolio:Frontend Developer');
   await expect(results).toHaveText('1 site');
   await page.getByLabel('Find a site').fill('missing title');
   await expect(results).toContainText('No sites match');
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(results).toHaveText('47 sites');
+  await page.getByRole('combobox', { name: 'Collection', exact: true }).selectOption('motion');
+  await expect(results).toHaveText('12 sites');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(results).toHaveText(`${SITES} sites`);
 
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Only Chromium has clipboard permissions to grant; Playwright rejects them for Firefox and WebKit.
+  if (name === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   const copy = page.getByRole('button', { name: 'Copy prompt: Cut on the Bias', exact: true });
   const prompt = page.getByLabel('Open prompt: Cut on the Bias', { exact: true });
   const copyStatus = page.locator('.card').filter({ has: copy }).getByRole('status');
@@ -38,8 +48,11 @@ try {
   await copy.focus();
   await page.keyboard.press('Enter');
   await expect(copyStatus).toHaveText('Prompt copied to clipboard.');
-  assert.ok(await page.evaluate(async expected => await navigator.clipboard.readText() === expected, original),
-    'The clipboard should contain the complete Markdown prompt');
+  // WebKit does not let automation read the clipboard back, so it relies on the status message alone.
+  if (name !== 'webkit') {
+    assert.ok(await page.evaluate(async expected => await navigator.clipboard.readText() === expected, original),
+      'The clipboard should contain the complete Markdown prompt');
+  }
   await expect(page).toHaveURL(gallery);
 
   const abortPrompt = route => route.abort();
@@ -73,11 +86,12 @@ try {
   for (const url of routes) {
     await page.goto(url);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    if (url.includes('/motion/')) await expect(page.locator('main.page')).toHaveAttribute('data-phase', 'ready', { timeout: 60000 });
   }
   const longPlatform = routes.find(url => url.endsWith('/the-long-platform/'));
   assert.ok((await page.request.get(new URL('penn-station.jpg', longPlatform).href)).ok());
   assert.deepEqual([...errors], []);
-  console.log('Gallery filters, prompt copying and fallback, mobile layout, local quickstart, ZIP download, and all 46 demo routes passed.');
+  console.log(`[${name}] Gallery filters, prompt copying and fallback, mobile layout, local quickstart, ZIP download, and all ${LIVE} demo routes passed.`);
 } finally {
   await browser.close();
 }

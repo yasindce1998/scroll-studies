@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try scroll-driven stories and developer portfolios online, then download the source to make them yours.">
+  <meta name="description" content="Try scroll-driven stories, developer portfolios and motion portfolios online, then download the source to make them yours.">
   <meta name="theme-color" content="#242450">
   <title>Scroll / Studies — Live gallery</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -17,6 +17,7 @@
     <nav aria-label="Collections">
       <a href="#stories">Stories</a>
       <a href="#portfolios">Portfolios</a>
+      <a href="#motion">Motion</a>
       <a href="{{REPOSITORY}}">GitHub ↗</a>
     </nav>
   </header>
@@ -25,7 +26,7 @@
       <div class="intro">
         <p class="eyebrow">THE LIVE GALLERY</p>
         <h1 id="title">Follow a story.<br>Try it yourself.</h1>
-        <p>{{STORY_COUNT}} illustrated stories and {{PORTFOLIO_COUNT}} developer portfolios. Open a live demo, or download the source and make it your own.</p>
+        <p>{{STORY_COUNT}} illustrated stories, {{PORTFOLIO_COUNT}} developer portfolios and {{MOTION_COUNT}} motion portfolios. Open a live demo, or download the source and make it your own.</p>
         <a class="button" href="#browse">Browse the collection ↓</a>
       </div>
       <a class="feature" href="{{FEATURE_PATH}}">
@@ -38,10 +39,11 @@
       <div id="toolbar" class="toolbar" hidden>
         <form id="filters" role="search" aria-label="Filter the gallery">
           <label>Find a site <input id="query" type="search" placeholder="Try ‘coffee’ or ‘frontend’"></label>
-          <label>Collection <select id="group"><option value="">Both collections</option><option value="story">Editorial stories</option><option value="portfolio">Developer portfolios</option></select></label>
+          <label>Collection <select id="group"><option value="">All collections</option><option value="story">Editorial stories</option><option value="portfolio">Developer portfolios</option><option value="motion">Motion portfolios</option></select></label>
           <label>Subject or role <select id="label"><option value="">All subjects and roles</option>
             <optgroup label="Editorial subjects" data-group="story">{{STORY_OPTIONS}}</optgroup>
             <optgroup label="Portfolio roles" data-group="portfolio">{{PORTFOLIO_OPTIONS}}</optgroup>
+            <optgroup label="Motion portfolio roles" data-group="motion">{{MOTION_OPTIONS}}</optgroup>
           </select></label>
           <button type="reset">Clear filters</button>
         </form>
@@ -61,6 +63,13 @@
       <h2 id="portfolios-heading">Developer portfolios</h2>
       <p>Explore a role through an interactive case study, then adapt it for your own portfolio.</p>
       <ul class="cards" role="list">{{PORTFOLIO_CARDS}}</ul>
+    </section>
+
+    <section class="collection" id="motion" aria-labelledby="motion-heading">
+      <p class="eyebrow">03 / {{MOTION_COUNT}} HEROES</p>
+      <h2 id="motion-heading">Motion portfolios</h2>
+      <p>Full-screen, interactive hero pages with their own look and animation, one for each role.</p>
+      <ul class="cards" role="list">{{MOTION_CARDS}}</ul>
     </section>
 
     <section class="quickstart" id="run-full-stack" aria-labelledby="quickstart-heading" tabindex="-1">

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff7ee" />
+    <meta name="description" content="A mobile developer portfolio where a phone keeps working with no signal: notes queue up, then sync in a cascade when the connection returns." />
+    <title>Riley Ames — Offline First</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-online="true" data-queued="0" data-synced="0" data-sync="idle" data-retries="0">
+      <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i></div>
+
+      <a class="logo" href="./">Riley Ames</a>
+      <p class="role">Mobile App Developer</p>
+
+      <div class="intro">
+        <header class="title">
+          <h1><span class="w">Offline</span> <span class="w hot">First</span></h1>
+          <p class="tagline">Keep writing after the signal drops.</p>
+        </header>
+        <p class="hint">Flip airplane mode · type a note · press Enter</p>
+      </div>
+
+      <section class="stage" id="stage" aria-label="A phone running a notes app that keeps working offline">
+        <div class="rig">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="ping" id="ping" aria-hidden="true"></div>
+          <div class="halo" id="halo" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+          <div class="phone" id="phone" data-tilt-x="0.00" data-tilt-y="0.00">
+            <div class="screen">
+              <div class="statusbar" aria-hidden="true">
+                <span class="clock">9:41</span>
+                <span class="island"></span>
+                <span class="net">
+                  <svg class="airplane-ico" viewBox="0 0 24 24" width="13" height="13"><path d="M21 15.5v-2L13.5 9V4.2a1.5 1.5 0 0 0-3 0V9L3 13.5v2l7.5-2.2v4.3L8.7 19v1.6L12 19.6l3.3 1v-1.6l-1.8-1.4v-4.3z" fill="currentColor" /></svg>
+                  <span class="bars"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i></span>
+                  <span class="batt"><i></i></span>
+                </span>
+              </div>
+
+              <div class="app" id="app">
+                <div class="app-head">
+                  <h2>Notes</h2>
+                  <span class="badge" id="badge" data-state="synced"><span class="ico"></span><span id="badge-text">All synced</span></span>
+                </div>
+                <div class="banner" id="banner" data-show="false"><p><span id="banner-text">Offline · notes save to this phone</span></p></div>
+                <form class="compose" id="compose" autocomplete="off">
+                  <input id="draft" type="text" maxlength="60" placeholder="Write a note…" aria-label="New note" enterkeyhint="done" />
+                  <button type="submit" class="add" id="add" aria-label="Add note"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none" /></svg></button>
+                </form>
+                <p class="edit-hint" id="edit-hint" hidden>Editing · Enter saves · Esc cancels</p>
+                <ul class="notes" id="notes" aria-label="Notes"></ul>
+              </div>
+
+              <div class="sheet" id="sheet" hidden>
+                <div class="sheet-card" role="alertdialog" aria-modal="true" aria-labelledby="conflict-title">
+                  <p class="sheet-eyebrow">Edit conflict</p>
+                  <h3 class="sheet-title" id="conflict-title">Trip plan was edited on two devices</h3>
+                  <dl class="versions">
+                    <div class="mine"><dt>This phone · 9:43</dt><dd id="mine"></dd></div>
+                    <div class="theirs"><dt>Laptop · 9:42</dt><dd id="theirs"></dd></div>
+                  </dl>
+                  <div class="sheet-actions">
+                    <button type="button" id="merge" class="primary">Merge both</button>
+                    <button type="button" id="keep-mine">Last write wins</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="side">
+        <section class="controls" aria-labelledby="connection-title">
+          <h2 class="card-title" id="connection-title">Connection</h2>
+          <button type="button" id="airplane" class="switch" role="switch" aria-checked="false" aria-label="Airplane mode">
+            <span class="lbl"><span class="name">Airplane mode</span><span class="sub" id="sw-sub">Signal on</span></span>
+            <span class="track" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="13" height="13"><path d="M21 15.5v-2L13.5 9V4.2a1.5 1.5 0 0 0-3 0V9L3 13.5v2l7.5-2.2v4.3L8.7 19v1.6L12 19.6l3.3 1v-1.6l-1.8-1.4v-4.3z" fill="currentColor" /></svg></i></span>
+          </button>
+          <button type="button" id="sync" class="sync">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+            <span>Sync now</span>
+          </button>
+          <p class="status" id="status" aria-live="polite">Online · all changes synced</p>
+        </section>
+
+        <section class="outbox" aria-labelledby="outbox-title">
+          <div class="ob-head">
+            <h2 class="card-title" id="outbox-title">Outbox</h2>
+            <span class="count" id="ob-count" data-state="empty">0</span>
+            <span class="ob-meta">Synced <b id="synced-n">0</b></span>
+          </div>
+          <ol class="queue" id="queue" aria-label="Outgoing changes"></ol>
+          <p class="empty" id="empty">Nothing waiting. Changes queue here until the server has them.</p>
+        </section>
+      </div>
+
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

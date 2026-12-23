@@ -5,7 +5,7 @@
 <h1 align="center">Scroll / Studies</h1>
 
 <p align="center"><strong>Follow a story. Try it yourself. Rebuild the site.</strong></p>
-<p align="center">47 standalone websites: 36 illustrated editorial stories and 11 interactive developer portfolios.</p>
+<p align="center">59 standalone websites: 36 illustrated editorial stories, 11 interactive developer portfolios and 12 motion portfolios.</p>
 
 <p align="center">
   <a href="https://yasindce1998.github.io/scroll-studies/"><img alt="Explore live demos" src="https://img.shields.io/badge/Explore%20live%20demos-5546ab?style=for-the-badge"></a>
@@ -17,12 +17,13 @@
 <p align="center">
   <a href="#editorial-stories">Browse stories</a> ·
   <a href="#developer-portfolios">Browse portfolios</a> ·
+  <a href="#motion-portfolios">Browse motion portfolios</a> ·
   <a href="#rebuild-a-site">Rebuild a site</a>
 </p>
 
 ## Start here
 
-[Explore the live gallery](https://yasindce1998.github.io/scroll-studies/) to search by title, subject, or role, try 46 demos without installing anything, or download any of the 47 projects as a ready-to-edit ZIP. **One Click, End to End** uses Node and SQLite; its [local quickstart](https://yasindce1998.github.io/scroll-studies/#run-full-stack) walks you through running the real booking API.
+[Explore the live gallery](https://yasindce1998.github.io/scroll-studies/) to search by title, subject, or role, try 58 demos without installing anything, or download any of the 59 projects as a ready-to-edit ZIP. **One Click, End to End** uses Node and SQLite; its [local quickstart](https://yasindce1998.github.io/scroll-studies/#run-full-stack) walks you through running the real booking API.
 
 Choose **Copy prompt** on any gallery card to copy the complete Markdown rebuild prompt to your clipboard.
 
@@ -94,11 +95,30 @@ These links open the desktop hero for each edition. The same `reference/` folder
 | AI/ML Engineer | [Inside the Prediction](portfolios/ai-ml/website-prompt.md) | [Preview](portfolios/ai-ml/reference/1440x900-scene.png) |
 | Site Reliability Engineer | [The Outage Clock](portfolios/sre/website-prompt.md) | [Preview](portfolios/sre/reference/1440x900-scene.png) |
 
+## Motion portfolios
+
+12 eye-catching hero portfolios, one per developer role plus a flagship 66,000-dot bust. Each is a separate project from the case-study portfolios above: one interaction built around motion, with its own spec, Playwright suite and rebuild prompt. Everything is bundled, with no CDN and no outside requests, and each page has a reduced-motion version and works at phone width. They live in [`motion/`](motion/), and `motion/catalog.json` lists them.
+
+| Role | Rebuild prompt | Desktop preview |
+| :--- | :--- | :--- |
+| Frontend Developer | [Seven Layers](motion/exploded-ui/website-prompt.md) | [Preview](motion/exploded-ui/preview.png) |
+| Backend Developer | [The Life of a Request](motion/request-trails/website-prompt.md) | [Preview](motion/request-trails/preview.png) |
+| DevOps Engineer | [Release Line](motion/release-conveyor/website-prompt.md) | [Preview](motion/release-conveyor/preview.png) |
+| Cybersecurity Analyst | [The Incident Timeline](motion/incident-decrypt/website-prompt.md) | [Preview](motion/incident-decrypt/preview.png) |
+| UI/UX Designer | [Designed in Iterations](motion/iteration-morph/website-prompt.md) | [Preview](motion/iteration-morph/preview.png) |
+| QA / Test Automation Engineer | [Same Action, Two Outcomes](motion/split-outcomes/website-prompt.md) | [Preview](motion/split-outcomes/preview.png) |
+| Full-Stack Developer | [One Slot, Two Browsers](motion/one-slot-race/website-prompt.md) | [Preview](motion/one-slot-race/preview.png) |
+| Mobile App Developer | [Offline First](motion/offline-first/website-prompt.md) | [Preview](motion/offline-first/preview.png) |
+| Data Engineer | [From Raw to Reliable](motion/lineage-flow/website-prompt.md) | [Preview](motion/lineage-flow/preview.png) |
+| AI/ML Engineer | [Inside the Prediction](motion/decision-field/website-prompt.md) | [Preview](motion/decision-field/preview.png) |
+| Site Reliability Engineer | [The Outage Clock](motion/outage-pulse/website-prompt.md) | [Preview](motion/outage-pulse/preview.png) |
+| Botanist | [A Botanist Made of 66,000 Dots](motion/point-cloud-bust/website-prompt.md) | [Preview](motion/point-cloud-bust/preview.png) |
+
 ## Rebuild a site
 
 The shortest route is **Download source** in the [gallery](https://yasindce1998.github.io/scroll-studies/). Unzip the project, then run `npm ci` and `npm run dev` from its folder. Each ZIP includes a quickstart and the same source, lockfile, checks, and reference screenshots as its Markdown prompt.
 
-From a local clone, using Python 3.10+, Node 26.10.0, and npm 11.19.1. The same extractor works with any prompt in either collection:
+From a local clone, using Python 3.10+ (CI runs 3.12), Node 26.10.0, and npm 11.19.1. The same extractor works with any prompt in either collection:
 
 ```sh
 python3 tools/rebuild.py stories/fashion-textiles/cut-on-the-bias/website-prompt.md rebuilds/cut-on-the-bias
@@ -113,8 +133,11 @@ To verify the production build, stop the preview server, run `npx playwright ins
 
 ## Maintain the collection
 
+Prompts are generated from `source/`, so don't edit them by hand. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and pre-commit checklist.
+
 - [`stories/`](stories/) holds the published Markdown prompts, lockfiles, and screenshots, grouped by category.
 - [`portfolios/`](portfolios/) holds the published developer portfolio prompts, lockfiles, and screenshots.
+- [`motion/`](motion/) holds the motion portfolios. Unlike the two collections above, each folder is the project itself (source, tests, `spec.md`), and `website-prompt.md` and `preview.png` are generated from it.
 - [`source/editions/`](source/editions/) holds story copy, illustration definitions, and activity settings. [`source/web/`](source/web/) holds the editorial runtime, styles, and tests; [`source/assets/`](source/assets/) holds source media. [`source/portfolios/`](source/portfolios/) holds the portfolio authoring files.
 - [`tools/`](tools/) contains the packager and the standalone prompt extractor.
 
@@ -125,6 +148,8 @@ python3 tools/build.py --audit                     # Audit story packages and bo
 python3 tools/verify_portfolios.py --audit          # Audit portfolio packages
 python3 tools/build.py --site cut-on-the-bias      # Build and test one story
 python3 tools/verify_portfolios.py frontend       # Build and test one portfolio
+python3 tools/motion.py --audit                    # Audit motion prompts, previews and README links
+python3 tools/motion.py exploded-ui                # Build and test one motion portfolio
 python3 tools/build.py --publish fashion-textiles  # Capture and verify one story category
 ```
 
@@ -134,11 +159,11 @@ To preview the gallery locally, run `python3 tools/build_gallery.py --output dis
 
 ## Verification
 
-[GitHub Actions](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml) runs on pull requests and pushes to `main`. The audit checks catalog links, embedded file checksums, and whether the published prompts match the authoring source and companion files. The browser jobs extract, install, type-check, and build all 47 sites before running Playwright.
+[GitHub Actions](https://github.com/yasindce1998/scroll-studies/actions/workflows/ci.yml) runs on pull requests and pushes to `main`. The audit checks catalog links, embedded file checksums, and whether the published prompts match the authoring source and companion files. The browser jobs extract, install, type-check, and build all 59 sites before running Playwright.
 
-Chromium, Firefox, and WebKit each run 154 tests covering six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. Chromium also compares all 141 reference screenshots using the Linux fonts used for the baselines.
+Chromium, Firefox, and WebKit each run 154 tests on the stories and portfolios, and 146 more on the motion portfolios, covering six viewport sizes, forward and reverse scrolling, reduced motion, keyboard navigation, and interactive controls. Chromium also compares all 141 reference screenshots using the Linux fonts used for the baselines.
 
-CI builds the gallery on pull requests and publishes it to GitHub Pages from `main` after the audit and browser jobs pass.
+The audit job also runs `tools/check_rebuild.py`, which extracts all 59 prompts with `tools/rebuild.py` and confirms the checksums and lockfiles. CI builds the gallery on pull requests and smoke-tests it in Chromium, Firefox, and WebKit. It publishes the gallery to GitHub Pages from `main` after the audit, browser, and gallery jobs pass.
 
 ## License and credits
 

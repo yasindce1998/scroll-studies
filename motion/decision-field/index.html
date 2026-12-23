@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05040c" />
+    <meta name="description" content="A two-class scatter on a shader-painted probability field. Drag one threshold and watch false positives, false negatives, precision and recall change." />
+    <title>Casey Moore — Inside the Prediction</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-layout="wide" data-renderer="" data-threshold="0.50" data-fp="10" data-fn="17" data-precision="0.50" data-recall="0.50" data-seed="1" data-hover="-1" data-mistakes="off">
+      <canvas class="field" id="field" aria-hidden="true"></canvas>
+      <canvas class="points" id="points" aria-hidden="true"></canvas>
+
+      <a class="logo" href="./">Casey Moore</a>
+      <p class="role">AI/ML Engineer</p>
+
+      <section class="copy" aria-labelledby="title">
+        <h1 id="title">Inside the <span>Prediction</span></h1>
+        <p class="tagline">One threshold. Two kinds of mistake.</p>
+        <p class="hint">Drag the threshold or use the arrow keys. Hover a point to read its score.</p>
+      </section>
+
+      <section class="side" aria-label="Decision controls and readout">
+        <div class="stats" aria-live="polite">
+          <div class="stat fp"><dt><span class="long">False positives</span><span class="short">FP</span></dt><dd id="fp">10</dd></div>
+          <div class="stat fn"><dt><span class="long">False negatives</span><span class="short">FN</span></dt><dd id="fn">17</dd></div>
+          <div class="stat"><dt>Precision</dt><dd id="precision">0.50</dd></div>
+          <div class="stat"><dt>Recall</dt><dd id="recall">0.50</dd></div>
+        </div>
+
+        <div class="threshold">
+          <div class="threshold-head">
+            <label for="threshold">Decision threshold</label>
+            <output id="threshold-value" for="threshold">0.50</output>
+          </div>
+          <input id="threshold" type="range" min="5" max="95" step="1" value="50" aria-describedby="threshold-note" />
+          <p class="sr" id="threshold-note">Predict positive when the score is at or above this value.</p>
+        </div>
+
+        <div class="actions">
+          <button id="move" type="button">Move the data</button>
+          <button id="mistakes" type="button" aria-pressed="false">Only mistakes</button>
+        </div>
+
+        <ul class="key" aria-hidden="true">
+          <li><i class="dot pos"></i>Positive</li>
+          <li><i class="dot neg"></i>Negative</li>
+          <li><i class="ring"></i>Misclassified</li>
+        </ul>
+      </section>
+
+      <p class="tip" id="tip" hidden></p>
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

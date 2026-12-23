@@ -1,0 +1,50 @@
+{
+  "exploded-ui": {
+    "role": "Frontend Developer", "name": "Alex Lin", "title": "Seven Layers",
+    "description": "Pull one dashboard apart into seven layers, then inspect each one."
+  },
+  "request-trails": {
+    "role": "Backend Developer", "name": "Sam Vale", "title": "The Life of a Request",
+    "description": "Follow a request across six services as a trail of light, and watch a slow hop glow red."
+  },
+  "release-conveyor": {
+    "role": "DevOps Engineer", "name": "Jordan Reed", "title": "Release Line",
+    "description": "Ride a build down a glowing line through four gates. Only the one that passes ships."
+  },
+  "incident-decrypt": {
+    "role": "Cybersecurity Analyst", "name": "Morgan Ellis", "title": "The Incident Timeline",
+    "description": "Scrub a breach timeline and watch the encrypted evidence resolve into readable events."
+  },
+  "iteration-morph": {
+    "role": "UI/UX Designer", "name": "Robin Park", "title": "Designed in Iterations",
+    "description": "One shape morphs through five design iterations while your cursor plays the critic."
+  },
+  "split-outcomes": {
+    "role": "QA / Test Automation Engineer", "name": "Taylor Cho", "title": "Same Action, Two Outcomes",
+    "description": "One click, two timelines: drag the divider between a flaky run and a fixed one."
+  },
+  "one-slot-race": {
+    "role": "Full-Stack Developer", "name": "Avery Bell", "title": "One Slot, Two Browsers",
+    "description": "Two browsers race for the last booking slot, and the server decides who wins."
+  },
+  "offline-first": {
+    "role": "Mobile App Developer", "name": "Riley Ames", "title": "Offline First",
+    "description": "Cut the signal and keep writing: a phone that queues every change and syncs when it can."
+  },
+  "lineage-flow": {
+    "role": "Data Engineer", "name": "Kai Brooks", "title": "From Raw to Reliable",
+    "description": "Trace one reported total back through its lineage as particles flowing from raw tables."
+  },
+  "decision-field": {
+    "role": "AI/ML Engineer", "name": "Casey Moore", "title": "Inside the Prediction",
+    "description": "Drag a threshold through a shader-painted decision field and watch both kinds of mistake move."
+  },
+  "outage-pulse": {
+    "role": "Site Reliability Engineer", "name": "Jamie Price", "title": "The Outage Clock",
+    "description": "A service heartbeat flatlines, and recovery only counts once the evidence is on screen."
+  },
+  "point-cloud-bust": {
+    "role": "Botanist", "name": "Noa Ellsworth", "title": "A Botanist Made of 66,000 Dots",
+    "description": "A head-and-shoulders bust drawn from 66,000 glowing dots that assemble themselves and follow your light."
+  }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="description" content="A site reliability portfolio where a service heartbeat goes flat during an outage and only comes back as evidence is verified, one card at a time." />
+    <title>Jamie Price — The Outage Clock</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-state="healthy" data-verified="0" data-clock-seconds="0" data-pulse="1.00">
+      <header class="top">
+        <a class="logo" href="./">
+          <svg class="mark" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true"><path d="M1 8h5l2.4-6 3.4 11 2.6-7H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          Jamie Price
+        </a>
+        <p class="role">Site Reliability Engineer</p>
+      </header>
+
+      <div class="hero">
+        <section class="head" aria-label="Incident clock">
+          <h1>The Outage Clock</h1>
+          <p class="tagline">Recovery needs evidence.</p>
+          <div class="clock-block">
+            <p class="clock-label"><span>Incident clock</span><span id="clock-note">Standby</span></p>
+            <p class="clock" id="clock" role="timer" aria-label="Incident duration"><span id="ck-h">00</span><i>:</i><span id="ck-m">00</span><i>:</i><span id="ck-s">00</span></p>
+          </div>
+        </section>
+
+        <section class="side" aria-label="Incident status and controls">
+          <div class="status">
+            <p class="state-word"><i class="led" aria-hidden="true"></i><span id="state-word">Healthy</span></p>
+            <p class="state-msg" id="status" aria-live="polite">All checks green. Trigger an outage to start the clock.</p>
+            <div class="summary" id="summary" hidden>
+              <h2>Post-incident summary</h2>
+              <dl>
+                <div><dt>MTTR</dt><dd id="sum-mttr">0m 00s</dd></div>
+                <div><dt>Budget burned</dt><dd id="sum-burn">0.0%</dd></div>
+                <div><dt>Evidence</dt><dd>4 / 4</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="budget" role="group" aria-labelledby="budget-title">
+            <p class="budget-head"><span id="budget-title">Error budget</span><span>SLO 99.9% · 7 d</span></p>
+            <div class="bar" id="bar" role="progressbar" aria-label="Error budget remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <i class="fill"></i>
+            </div>
+            <p class="budget-foot"><b id="budget-left">10:00</b><span id="budget-pct">100% left</span></p>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="trigger" type="button">Trigger outage</button>
+            <button class="btn ghost" id="reset" type="button" disabled>Reset</button>
+          </div>
+          <p class="hint">Trigger the outage · verify all four evidence cards</p>
+        </section>
+      </div>
+
+      <section class="ecg" aria-label="Service heartbeat">
+        <canvas id="pulse" aria-hidden="true"></canvas>
+        <p class="ecg-meta tl"><span>Heartbeat · checkout-api</span><b id="ecg-state">Normal sinus rhythm</b></p>
+        <p class="ecg-meta tr"><span>BPM</span><b id="bpm">72</b></p>
+      </section>
+
+      <ol class="cards" aria-label="Recovery evidence">
+        <li class="slot" data-i="0">
+          <button class="card" type="button" aria-pressed="false" aria-disabled="true" aria-label="Verify p99 latency graph">
+            <span class="flip" aria-hidden="true">
+              <span class="face front">
+                <span class="row"><span class="k">01 · Graph</span><span class="chip">Verify</span></span>
+                <span class="name">p99 latency</span>
+                <svg class="viz graph" viewBox="0 0 160 34" preserveAspectRatio="none"><path d="M0 28 14 26 26 27 38 22 48 5 58 24 68 3 80 20 92 2 104 21 116 4 128 18 140 3 160 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
+                <span class="read"><b>1,840 ms</b><i>SLO 300 ms</i></span>
+              </span>
+              <span class="face back">
+                <span class="row"><span class="k">01 · Graph</span><span class="chip ok"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 6.4 4.9 9 10 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>Verified</span></span>
+                <span class="name">p99 latency</span>
+                <svg class="viz graph" viewBox="0 0 160 34" preserveAspectRatio="none"><path d="M0 24 20 23 40 25 60 22 80 24 100 21 120 23 140 22 160 23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
+                <span class="read"><b>212 ms</b><i>back under SLO</i></span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="slot" data-i="1">
+          <button class="card" type="button" aria-pressed="false" aria-disabled="true" aria-label="Verify 5xx error logs">
+            <span class="flip" aria-hidden="true">
+              <span class="face front">
+                <span class="row"><span class="k">02 · Logs</span><span class="chip">Verify</span></span>
+                <span class="name">5xx error logs</span>
+                <span class="viz logs"><code>502 upstream timed out</code><code>503 no healthy upstream</code></span>
+                <span class="read"><b>412 / min</b><i>budget 5</i></span>
+              </span>
+              <span class="face back">
+                <span class="row"><span class="k">02 · Logs</span><span class="chip ok"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 6.4 4.9 9 10 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>Verified</span></span>
+                <span class="name">5xx error logs</span>
+                <span class="viz logs"><code>200 POST /checkout 184 ms</code><code>200 GET /cart 96 ms</code></span>
+                <span class="read"><b>0 / min</b><i>last 5 min</i></span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="slot" data-i="2">
+          <button class="card" type="button" aria-pressed="false" aria-disabled="true" aria-label="Verify pod health checks">
+            <span class="flip" aria-hidden="true">
+              <span class="face front">
+                <span class="row"><span class="k">03 · Health</span><span class="chip">Verify</span></span>
+                <span class="name">Pod health checks</span>
+                <span class="viz dots"><i class="up"></i><i class="up"></i><i class="up"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="read"><b>3 / 12 passing</b><i>eu-west</i></span>
+              </span>
+              <span class="face back">
+                <span class="row"><span class="k">03 · Health</span><span class="chip ok"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 6.4 4.9 9 10 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>Verified</span></span>
+                <span class="name">Pod health checks</span>
+                <span class="viz dots ok"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="read"><b>12 / 12 passing</b><i>eu-west</i></span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="slot" data-i="3">
+          <button class="card" type="button" aria-pressed="false" aria-disabled="true" aria-label="Verify checkout canary">
+            <span class="flip" aria-hidden="true">
+              <span class="face front">
+                <span class="row"><span class="k">04 · Probe</span><span class="chip">Verify</span></span>
+                <span class="name">Checkout canary</span>
+                <span class="viz dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="read"><b>0 / 20 passing</b><i>synthetic</i></span>
+              </span>
+              <span class="face back">
+                <span class="row"><span class="k">04 · Probe</span><span class="chip ok"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 6.4 4.9 9 10 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>Verified</span></span>
+                <span class="name">Checkout canary</span>
+                <span class="viz dots ok"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="read"><b>20 / 20 passing</b><i>synthetic</i></span>
+              </span>
+            </span>
+          </button>
+        </li>
+      </ol>
+
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

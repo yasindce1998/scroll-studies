@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070d1c" />
+    <meta name="description" content="A data engineering portfolio where one reported number is traced back through cleaning and joins to the raw tables it came from." />
+    <title>Kai Brooks — From Raw to Reliable</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-selected="" data-stale-source="" data-total="0" data-hover="">
+      <a class="logo" href="./">Kai Brooks</a>
+      <p class="role">Data Engineer</p>
+
+      <div class="layout">
+        <header class="intro">
+          <h1>From Raw <br />to <em>Reliable</em></h1>
+          <p class="tagline">A total you can trace.</p>
+          <p class="hint">Hover a band · Click any step · Break a source</p>
+        </header>
+
+        <section class="stage" id="stage" aria-label="Lineage of the monthly revenue number, from raw tables to the reported total">
+          <canvas id="flow" role="img" aria-label="Sankey diagram: four raw sources flow through cleaning and joins into one monthly revenue total. The step list below gives the same information."></canvas>
+          <div class="tip" id="tip" aria-hidden="true"></div>
+        </section>
+
+        <aside class="aside">
+          <div class="figure">
+            <p class="metric-name"><span class="dot" aria-hidden="true"></span>monthly_revenue</p>
+            <button class="total" id="total" type="button" aria-pressed="false" aria-label="Monthly revenue total. Trace it back to its sources.">
+              <span class="amount" id="amount">$0</span>
+            </button>
+            <p class="delta" id="delta" hidden></p>
+            <button class="break" id="break" type="button" role="switch" aria-checked="false">
+              <span class="track" aria-hidden="true"><i></i></span>
+              <span class="break-text">Break a source</span>
+              <span class="break-note" id="break-note">All sources fresh</span>
+            </button>
+          </div>
+          <div class="readout" id="readout" aria-live="polite" aria-atomic="true"></div>
+        </aside>
+
+        <nav class="steps" id="steps" aria-label="Steps in the lineage">
+          <div class="group"><span class="group-name">Raw</span><div class="chips" data-col="0"></div></div>
+          <div class="group"><span class="group-name">Cleaned</span><div class="chips" data-col="1"></div></div>
+          <div class="group"><span class="group-name">Joined</span><div class="chips" data-col="2"></div></div>
+          <div class="group"><span class="group-name">Reported</span><div class="chips" data-col="3"></div></div>
+        </nav>
+      </div>
+
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
