@@ -2311,7 +2311,7 @@ h1 span {
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `bb79360d78bcf70b820ebdcf7ff84c1302f1a2ac6962ca8a3cdf704c04fdb331`
+SHA-256: `ad5bca59f6e343723e2fdd576329e5374d5c92845fc16c1b2091213a47cc239c`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -2409,15 +2409,10 @@ test('dragging the slider sweeps precision and recall in opposite directions', a
   await page.goto('/');
   await ready(page);
   const slider = page.locator('#threshold');
-  let settled = null;
-  await expect.poll(async () => {
-    const box = await slider.boundingBox();
-    const same = settled && Math.abs(box.x - settled.x) < 0.5 && Math.abs(box.y - settled.y) < 0.5;
-    settled = box;
-    return same;
-  }).toBe(true);
-  const box = settled;
-  const y = box.y + box.height / 2;
+  const rest = () => page.locator('.side').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished.catch(() => null))));
+  await rest();
+  let box = await slider.boundingBox();
+  let y = box.y + box.height / 2;
   await page.mouse.move(box.x + box.width * 0.5, y);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.15, y, { steps: 8 });
@@ -2425,6 +2420,9 @@ test('dragging the slider sweeps precision and recall in opposite directions', a
   await expect.poll(() => num(page, 'threshold')).toBeLessThan(0.3);
   const lowRecall = await num(page, 'recall');
   const lowPrecision = await num(page, 'precision');
+  await rest();
+  box = await slider.boundingBox();
+  y = box.y + box.height / 2;
   await page.mouse.move(box.x + box.width * 0.15, y);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.85, y, { steps: 8 });
