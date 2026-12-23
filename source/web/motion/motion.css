@@ -1,0 +1,12 @@
+@keyframes draw-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-draw] { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+  .hero [data-draw] { animation: draw-in 1.4s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .hero [data-dot] { animation: fade-in .6s ease-out 1s both; }
+}
+
+@media (min-width: 960px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .scene-art { transform: scale(calc(1 + .035 * var(--settle, 0))); transform-origin: 50% 50%; }
+}
