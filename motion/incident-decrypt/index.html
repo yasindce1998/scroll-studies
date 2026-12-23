@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030504" />
+    <meta name="description" content="A breach timeline whose events are ciphertext until you scrub to them. Drag the scan line and watch the evidence decrypt." />
+    <title>Morgan Ellis — The Incident Timeline</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-event-index="0" data-decrypted="0" data-filter="all" data-verify="idle" data-scrub="idle">
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <a class="logo" href="./">Morgan Ellis</a>
+      <p class="role">Cybersecurity Analyst</p>
+
+      <div class="deck">
+      <header class="title">
+        <p class="kicker">Case INC-0314 · Finance network</p>
+        <h1 aria-label="The Incident Timeline"><span class="ln">The Incident</span><span class="ln">Timeline</span></h1>
+        <p class="tagline">Show your evidence.<i class="caret" aria-hidden="true"></i></p>
+      </header>
+
+      <section class="readout" id="readout" data-state="cipher" data-sev="low" aria-label="Focused event">
+        <div class="r-top">
+          <span class="r-id" id="f-id">EVT-0001</span>
+          <span class="chip" id="chip">Encrypted</span>
+        </div>
+        <dl class="r-meta">
+          <div><dt>time</dt><dd id="f-time"></dd></div>
+          <div><dt>source</dt><dd id="f-source"></dd></div>
+          <div><dt>severity</dt><dd class="sev"><span id="f-sev"></span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span></dd></div>
+        </dl>
+        <h2 class="r-title" id="f-title"></h2>
+        <p class="r-detail" id="f-detail"></p>
+        <div class="r-hash">
+          <div class="hrow"><span class="hlabel">SHA-256</span><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+          <code class="hash" id="f-hash"></code>
+        </div>
+        <div class="r-verify">
+          <button class="btn" id="verify" type="button">Verify hash</button>
+          <p class="verdict" id="verdict" aria-live="polite">Sealed record. Scrub to decrypt.</p>
+        </div>
+      </section>
+
+      <section class="timeline" aria-labelledby="tl-title">
+        <div class="tl-head">
+          <h2 class="tl-title" id="tl-title">Timeline · 2026-03-14 · UTC</h2>
+          <p class="hint">Drag the scan line · ← → Home End</p>
+        </div>
+        <div class="tools">
+          <div class="filters" role="group" aria-label="Filter by severity">
+            <span class="flabel">Severity</span>
+            <button type="button" data-f="all" aria-pressed="true">All<b>8</b></button>
+            <button type="button" data-f="low" aria-pressed="false">Low<b>2</b></button>
+            <button type="button" data-f="med" aria-pressed="false">Med<b>2</b></button>
+            <button type="button" data-f="high" aria-pressed="false">High<b>2</b></button>
+            <button type="button" data-f="crit" aria-pressed="false">Crit<b>2</b></button>
+          </div>
+          <p class="count"><b id="count" aria-live="polite">0 of 8 decrypted</b><button class="link" id="relock" type="button">Re-encrypt</button></p>
+        </div>
+        <div class="track" id="track">
+          <div class="rail" id="rail" role="slider" tabindex="0" aria-label="Scrub the incident timeline" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-valuetext="Event 1 of 8, encrypted"></div>
+          <div class="line" aria-hidden="true"></div>
+          <div class="fill" aria-hidden="true"></div>
+          <div class="beam" aria-hidden="true"><span class="stamp" id="stamp">02:14:07Z</span></div>
+          <div class="markers" id="markers"></div>
+        </div>
+      </section>
+      </div>
+
+      <p class="sr" id="announce" aria-live="polite"></p>
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

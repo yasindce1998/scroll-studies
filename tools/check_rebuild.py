@@ -30,7 +30,8 @@ def check(prompt: Path) -> str:
 
 
 def main() -> int:
-    prompts = sorted([*ROOT.glob('stories/*/*/website-prompt.md'), *ROOT.glob('portfolios/*/website-prompt.md')])
+    prompts = sorted([*ROOT.glob('stories/*/*/website-prompt.md'), *ROOT.glob('portfolios/*/website-prompt.md'),
+                      *ROOT.glob('motion/*/website-prompt.md')])
     if not prompts:
         print('No website-prompt.md files found', file=sys.stderr)
         return 1

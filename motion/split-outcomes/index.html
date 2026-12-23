@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0f13" />
+    <meta name="description" content="Taylor Cho, QA and test automation engineer. One checkout test replayed as a flaky run and a fixed run, side by side. Drag the divider to compare." />
+    <title>Taylor Cho — Same Action, Two Outcomes</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-orient="h" data-split="0" data-runs="0" data-flaky-result="idle" data-fixed-result="idle">
+      <header class="top">
+        <a class="logo" href="./">
+          <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="1" transform="rotate(45 5 5)" fill="currentColor" /></svg>
+          Taylor Cho
+        </a>
+        <p class="role">QA / Test Automation Engineer</p>
+        <h1><span class="line"><span>Same Action,</span></span> <span class="line"><span>Two Outcomes</span></span></h1>
+        <p class="tagline">Same action. Different result.</p>
+        <p class="hint">Drag the divider · ← → keys</p>
+      </header>
+
+      <div class="stage" id="stage" role="group" aria-label="One checkout test replayed twice. Flaky run first, fixed run second.">
+        <section class="side flaky" id="flaky" aria-label="A · Flaky run">
+          <div class="ghost" aria-hidden="true">
+            <p class="big" data-result-text="flaky">Ready</p>
+          </div>
+          <article class="col">
+            <header class="head">
+              <p class="tag"><i aria-hidden="true"></i>A · Flaky run</p>
+              <p class="badge" data-badge="flaky" data-state="idle">Ready</p>
+            </header>
+            <p class="sub" data-sub="flaky">No runs yet</p>
+            <p class="code"><span>await sleep(900)</span></p>
+            <div class="strip" aria-hidden="true">
+              <span class="item">Linen overshirt <b>$48.00</b></span>
+              <span class="mock-btn"><span>Place order</span><i class="ripple"></i></span>
+              <span class="toast" data-toast="flaky" data-state="idle"><i></i><span class="msg">Waiting for a click</span></span>
+            </div>
+            <ol class="steps" aria-label="A · Flaky run steps">
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Open cart</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Fill card details</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Click Place order</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Wait for receipt</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Read confirmation</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Assert total</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+            </ol>
+            <div class="foot">
+              <section class="log">
+                <p class="cap">Runner log</p>
+                <ol class="lines" aria-label="A · Flaky run log"></ol>
+              </section>
+              <section class="wave" aria-hidden="true">
+                <p class="cap">Timing jitter <b>±<span data-jitter="flaky">–</span> ms</b></p>
+                <canvas data-wave="flaky"></canvas>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section class="side fixed" id="fixed" aria-label="B · Fixed run">
+          <div class="ghost" aria-hidden="true">
+            <p class="big" data-result-text="fixed">Ready</p>
+          </div>
+          <article class="col">
+            <header class="head">
+              <p class="tag"><i aria-hidden="true"></i>B · Fixed run</p>
+              <p class="badge" data-badge="fixed" data-state="idle">Ready</p>
+            </header>
+            <p class="sub" data-sub="fixed">No runs yet</p>
+            <p class="code"><span>await expect(receipt).toBeVisible()</span></p>
+            <div class="strip" aria-hidden="true">
+              <span class="item">Linen overshirt <b>$48.00</b></span>
+              <span class="mock-btn"><span>Place order</span><i class="ripple"></i></span>
+              <span class="toast" data-toast="fixed" data-state="idle"><i></i><span class="msg">Waiting for a click</span></span>
+            </div>
+            <ol class="steps" aria-label="B · Fixed run steps">
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Open cart</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Fill card details</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Click Place order</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Wait for receipt</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Read confirmation</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+              <li data-state="todo"><span class="ico" aria-hidden="true"></span><span class="lbl">Assert total</span><span class="track" aria-hidden="true"><i></i></span><span class="ms">–</span></li>
+            </ol>
+            <div class="foot">
+              <section class="log">
+                <p class="cap">Runner log</p>
+                <ol class="lines" aria-label="B · Fixed run log"></ol>
+              </section>
+              <section class="wave" aria-hidden="true">
+                <p class="cap">Timing jitter <b>±<span data-jitter="fixed">–</span> ms</b></p>
+                <canvas data-wave="fixed"></canvas>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <div class="seam" aria-hidden="true"></div>
+        <div
+          class="grip"
+          id="grip"
+          role="slider"
+          tabindex="0"
+          aria-label="Divider between the flaky run and the fixed run"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="Flaky run 0%, fixed run 100%"
+        >
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M20 19l-5 5 5 5M28 19l5 5-5 5" /></svg>
+        </div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Test run controls">
+        <button id="rerun" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" /></svg>
+          <span>Run again</span>
+        </button>
+        <p class="counter">Run <b id="run-n">00</b></p>
+        <p class="rates">
+          <span class="f"><i aria-hidden="true"></i><em>Flaky</em> <b data-rate="flaky">–</b></span>
+          <span class="g"><i aria-hidden="true"></i><em>Fixed</em> <b data-rate="fixed">–</b></span>
+        </p>
+      </div>
+
+      <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

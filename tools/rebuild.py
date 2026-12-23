@@ -12,13 +12,14 @@ from textwrap import wrap
 BLOCK = re.compile(r"^## File: `([^`\n]+)`\nSHA-256: `([0-9a-f]{64})`\n\n(`{3,})([\w-]+)\n(.*?)^\3$", re.M | re.S)
 FORMATS = {'.html': 'html', '.json': 'json', '.md': 'markdown', '.mjs': 'javascript',
            '.tsx': 'tsx', '.ts': 'typescript', '.css': 'css'}
+BINARY = {'.png', '.jpg', '.glb', '.woff', '.woff2'}
 
 
 def block(path: str, data: bytes) -> str:
     """Serialize a file in the same format that extract() verifies."""
     checksum = hashlib.sha256(data).hexdigest()
     suffix = Path(path).suffix
-    if suffix in {'.png', '.jpg'}:
+    if suffix in BINARY:
         encoding = 'base64'
         body = '\n'.join(wrap(base64.b64encode(data).decode('ascii'), 76)) + '\n'
     else:

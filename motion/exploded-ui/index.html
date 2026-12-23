@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090a0f" />
+    <meta name="description" content="A frontend portfolio where one interface comes apart into seven layers. Move to tilt it, scroll to pull it apart." />
+    <title>Alex Lin — Seven Layers</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-active="-1">
+      <a class="logo" href="./">Alex Lin</a>
+      <p class="role">Frontend Developer</p>
+
+      <section class="stage" aria-label="A dashboard interface pulled apart into seven layers">
+        <div class="rig">
+          <div class="stack" id="stack" data-spread="0.00" data-tilt-x="0.0">
+            <div class="layer" data-name="Canvas" style="--hue: #6f7dff">
+              <div class="plane"></div>
+              <span class="tag">01 · Canvas</span>
+              <div class="floor"></div>
+            </div>
+
+            <div class="layer" data-name="Layout" style="--hue: #c6ff3d">
+              <div class="plane"></div>
+              <span class="tag">02 · Layout</span>
+              <div class="wire" style="--x:0px;--y:0px;--w:120px;--h:400px"><i>120×400</i></div>
+              <div class="wire" style="--x:136px;--y:16px;--w:488px;--h:40px"><i>488×40</i></div>
+              <div class="wire" style="--x:136px;--y:72px;--w:152px;--h:84px"><i>152×84</i></div>
+              <div class="wire" style="--x:300px;--y:72px;--w:152px;--h:84px"><i>152×84</i></div>
+              <div class="wire" style="--x:464px;--y:72px;--w:160px;--h:84px"><i>160×84</i></div>
+              <div class="wire" style="--x:136px;--y:168px;--w:300px;--h:216px"><i>300×216</i></div>
+              <div class="wire" style="--x:448px;--y:168px;--w:176px;--h:216px"><i>176×216</i></div>
+            </div>
+
+            <div class="layer" data-name="Surfaces" style="--hue: #ff7ab8">
+              <div class="plane"></div>
+              <span class="tag">03 · Surfaces</span>
+              <div class="surface side" style="--x:0px;--y:0px;--w:120px;--h:400px"></div>
+              <div class="surface" style="--x:136px;--y:16px;--w:488px;--h:40px"></div>
+              <div class="surface" style="--x:136px;--y:72px;--w:152px;--h:84px"></div>
+              <div class="surface" style="--x:300px;--y:72px;--w:152px;--h:84px"></div>
+              <div class="surface" style="--x:464px;--y:72px;--w:160px;--h:84px"></div>
+              <div class="surface" style="--x:136px;--y:168px;--w:300px;--h:216px"></div>
+              <div class="surface" style="--x:448px;--y:168px;--w:176px;--h:216px"></div>
+            </div>
+
+            <div class="layer" data-name="Content" style="--hue: #ffb347">
+              <div class="plane"></div>
+              <span class="tag">04 · Content</span>
+              <svg class="art" viewBox="0 0 640 400" width="640" height="400" aria-hidden="true">
+                <circle cx="28" cy="30" r="11" fill="#c6ff3d" />
+                <rect x="14" y="78" width="92" height="22" rx="8" fill="#ffffff" opacity=".1" />
+                <g fill="#ffffff" opacity=".35">
+                  <circle cx="24" cy="89" r="3" /><circle cx="24" cy="125" r="3" /><circle cx="24" cy="161" r="3" /><circle cx="24" cy="197" r="3" />
+                </g>
+                <rect x="152" y="26" width="150" height="20" rx="10" fill="#ffffff" opacity=".1" />
+                <circle cx="606" cy="36" r="10" fill="#ffb347" />
+                <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline stroke="#c6ff3d" points="236,140 246,130 256,134 266,120 274,124 282,110" />
+                  <polyline stroke="#6f7dff" points="400,142 410,134 420,138 430,124 440,128 448,114" />
+                  <polyline stroke="#ff7ab8" points="564,144 576,138 588,130 598,134 608,120 616,114" />
+                </g>
+                <g fill="#6f7dff">
+                  <rect x="156" y="306" width="18" height="54" rx="4" opacity="0.5" />
+                  <rect x="184" y="284" width="18" height="76" rx="4" opacity="0.5" />
+                  <rect x="212" y="298" width="18" height="62" rx="4" opacity="0.5" />
+                  <rect x="240" y="262" width="18" height="98" rx="4" opacity="0.7" />
+                  <rect x="268" y="276" width="18" height="84" rx="4" opacity="0.5" />
+                  <rect x="296" y="244" width="18" height="116" rx="4" opacity="0.7" />
+                  <rect x="324" y="256" width="18" height="104" rx="4" opacity="0.7" />
+                  <rect x="352" y="230" width="18" height="130" rx="4" opacity="1" />
+                  <rect x="380" y="268" width="18" height="92" rx="4" opacity="0.5" />
+                  <rect x="408" y="292" width="18" height="68" rx="4" opacity="0.5" />
+                </g>
+                <polyline fill="none" stroke="#c6ff3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="165,296 193,274 221,288 249,252 277,266 305,234 333,246 361,220 389,258 417,282" />
+                <g>
+                  <circle cx="470" cy="226" r="6" fill="#ff7ab8" />
+                  <circle cx="470" cy="256" r="6" fill="#ffb347" />
+                  <circle cx="470" cy="286" r="6" fill="#6f7dff" />
+                  <circle cx="470" cy="316" r="6" fill="#c6ff3d" />
+                  <circle cx="470" cy="346" r="6" fill="#ffffff" opacity=".6" />
+                </g>
+                <g fill="#ffffff" opacity=".18">
+                  <rect x="568" y="220" width="38" height="12" rx="6" />
+                  <rect x="568" y="250" width="30" height="12" rx="6" />
+                  <rect x="568" y="280" width="34" height="12" rx="6" />
+                  <rect x="568" y="310" width="26" height="12" rx="6" />
+                  <rect x="568" y="340" width="22" height="12" rx="6" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="layer" data-name="Type" style="--hue: #3de0c5">
+              <div class="plane"></div>
+              <span class="tag">05 · Type</span>
+              <p class="t" style="--x:46px;--y:20px;font-weight:700;font-size:12px">Northwind</p>
+              <p class="t nav" style="--x:38px;--y:79px">Overview</p>
+              <p class="t nav" style="--x:38px;--y:115px">Reports</p>
+              <p class="t nav" style="--x:38px;--y:151px">Team</p>
+              <p class="t nav" style="--x:38px;--y:187px">Billing</p>
+              <p class="t" style="--x:16px;--y:362px;font-size:11px;opacity:.55">Dark</p>
+              <p class="t" style="--x:152px;--y:26px;font-size:12px;opacity:.55">Search anything…</p>
+              <p class="t lab" style="--x:152px;--y:80px">Revenue</p>
+              <p class="t num" style="--x:152px;--y:100px">$48.2k</p>
+              <p class="t lab" style="--x:316px;--y:80px">Signups</p>
+              <p class="t num" style="--x:316px;--y:100px">2,481</p>
+              <p class="t lab" style="--x:480px;--y:80px">Uptime</p>
+              <p class="t num" style="--x:480px;--y:100px">99.9%</p>
+              <p class="t" style="--x:152px;--y:178px;font-weight:600;font-size:13px">Weekly signups</p>
+              <p class="t" style="--x:464px;--y:178px;font-weight:600;font-size:13px">Top pages</p>
+              <p class="t row" style="--x:484px;--y:216px">/pricing</p>
+              <p class="t row" style="--x:484px;--y:246px">/docs</p>
+              <p class="t row" style="--x:484px;--y:276px">/changelog</p>
+              <p class="t row" style="--x:484px;--y:306px">/blog</p>
+              <p class="t row" style="--x:484px;--y:336px">/about</p>
+            </div>
+
+            <div class="layer" data-name="Controls" style="--hue: #a98bff">
+              <div class="plane"></div>
+              <span class="tag">06 · Controls</span>
+              <span class="seg" style="--x:316px;--y:176px"><b>7D</b><b data-on>30D</b><b>90D</b></span>
+              <span class="btn" style="--x:516px;--y:22px">Export</span>
+              <span class="switch" style="--x:70px;--y:358px"><i></i></span>
+              <span class="link" style="--x:472px;--y:360px">View all</span>
+            </div>
+
+            <div class="layer" data-name="Motion &amp; focus" style="--hue: #ff5d5d">
+              <div class="plane"></div>
+              <span class="tag">07 · Motion &amp; focus</span>
+              <span class="ring" style="--x:510px;--y:16px;--w:78px;--h:40px"></span>
+              <span class="ripple" style="--x:550px;--y:38px"></span>
+              <span class="tip" style="--x:496px;--y:-18px">Export CSV · ⌘E</span>
+              <svg class="cursor" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="--x:548px;--y:36px">
+                <path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0b0d12" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <header class="title">
+        <h1>Seven Layers</h1>
+        <p class="tagline">Interfaces you can take apart.</p>
+      </header>
+
+      <aside class="panel">
+        <ol class="legend" aria-label="Layers">
+          <li><button type="button" data-i="0"><span class="n">01</span><span class="t">Canvas</span></button></li>
+          <li><button type="button" data-i="1"><span class="n">02</span><span class="t">Layout</span></button></li>
+          <li><button type="button" data-i="2"><span class="n">03</span><span class="t">Surfaces</span></button></li>
+          <li><button type="button" data-i="3"><span class="n">04</span><span class="t">Content</span></button></li>
+          <li><button type="button" data-i="4"><span class="n">05</span><span class="t">Type</span></button></li>
+          <li><button type="button" data-i="5"><span class="n">06</span><span class="t">Controls</span></button></li>
+          <li><button type="button" data-i="6"><span class="n">07</span><span class="t">Motion &amp; focus</span></button></li>
+        </ol>
+        <p class="detail" id="detail" aria-live="polite">Pick a layer to see what lives there.</p>
+      </aside>
+
+      <div class="controls">
+        <label for="spread">Spread</label>
+        <input id="spread" type="range" min="0" max="100" value="0" />
+        <button id="toggle" type="button">Collapse</button>
+      </div>
+
+      <p class="hint">Move to tilt · Scroll to pull apart</p>
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0920" />
+    <meta name="description" content="Two browsers race for the last booking slot while a server in the middle decides who wins. Slow one down, flip the UI mode, and watch the 409." />
+    <title>Avery Bell — One Slot, Two Browsers</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-winner="none" data-conflict="false" data-race="idle" data-mode="optimistic" data-latency-a="180" data-latency-b="520">
+      <div class="spot" aria-hidden="true"></div>
+
+      <a class="logo" href="./">Avery Bell</a>
+      <p class="role">Full-Stack Developer</p>
+
+      <div class="content">
+        <header class="title">
+          <h1>One Slot, <span class="accent">Two Browsers</span></h1>
+          <p class="tagline">One slot. Two browsers.</p>
+        </header>
+
+        <section class="stage" aria-label="Two booking windows and a server. Both windows try to book the same last slot.">
+          <div class="rig">
+            <svg class="wires" aria-hidden="true" focusable="false">
+              <line class="wire" id="wire-a" />
+              <line class="wire" id="wire-b" />
+              <g class="pk" id="pk-a" data-kind="none">
+                <line class="trail" />
+                <circle class="pk-glow" r="9" />
+                <circle class="pk-core" r="3.8" />
+              </g>
+              <g class="pk" id="pk-b" data-kind="none">
+                <line class="trail" />
+                <circle class="pk-glow" r="9" />
+                <circle class="pk-core" r="3.8" />
+              </g>
+            </svg>
+
+            <article class="browser" id="browser-a" data-id="a" data-state="idle" aria-label="Browser A">
+              <div class="chrome">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="url" aria-hidden="true">book.studio/thu</span>
+                <span class="who" aria-hidden="true">A</span>
+              </div>
+              <div class="view">
+                <p class="eyebrow">Studio · Thursday</p>
+                <div class="slot">
+                  <span class="mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40">
+                      <circle class="m-ring" cx="20" cy="20" r="17" />
+                      <circle class="m-dot" cx="20" cy="20" r="4" />
+                      <path class="m-check" pathLength="1" d="M12.5 20.5 l5 5 l10 -11" />
+                      <path class="m-bang" d="M20 12 v11 M20 28.5 v.5" />
+                    </svg>
+                  </span>
+                  <span class="slot-text">
+                    <b class="slot-title">Thu 14:00</b>
+                    <span class="slot-sub">1 slot left</span>
+                  </span>
+                </div>
+                <button class="book" type="button" data-book="a" aria-label="Book the last slot from browser A">Book this slot</button>
+                <p class="status" aria-live="polite">Nothing sent yet.</p>
+              </div>
+              <div class="lat">
+                <label for="lat-a"><span>Latency</span><output id="out-a" for="lat-a">180 ms</output></label>
+                <input id="lat-a" type="range" min="80" max="1200" step="20" value="180" aria-label="Latency of browser A in milliseconds" />
+              </div>
+            </article>
+
+            <section class="server" id="server" data-state="idle" aria-label="Server, which arbitrates the slot">
+              <div class="core">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="disc-grad" cx="50%" cy="40%" r="60%">
+                      <stop offset="0" stop-color="#3a2a86" />
+                      <stop offset="1" stop-color="#17113f" />
+                    </radialGradient>
+                  </defs>
+                  <circle class="ring-base" cx="60" cy="60" r="54" />
+                  <circle class="ring-spin" cx="60" cy="60" r="54" />
+                  <circle class="disc" cx="60" cy="60" r="44" />
+                  <path class="shackle" d="M47 56 V46 a13 13 0 0 1 26 0 V56" />
+                  <rect class="body" x="38" y="55" width="44" height="33" rx="9" />
+                  <circle class="key" cx="60" cy="68" r="3.6" />
+                  <path class="key-stem" d="M60 70 v7" />
+                </svg>
+              </div>
+              <p class="srv-title">Server</p>
+              <p class="srv-sub" id="srv-sub">slot_42 · free</p>
+              <ol class="log" id="log" aria-hidden="true"></ol>
+            </section>
+
+            <article class="browser" id="browser-b" data-id="b" data-state="idle" aria-label="Browser B">
+              <div class="chrome">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="url" aria-hidden="true">book.studio/thu</span>
+                <span class="who" aria-hidden="true">B</span>
+              </div>
+              <div class="view">
+                <p class="eyebrow">Studio · Thursday</p>
+                <div class="slot">
+                  <span class="mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40">
+                      <circle class="m-ring" cx="20" cy="20" r="17" />
+                      <circle class="m-dot" cx="20" cy="20" r="4" />
+                      <path class="m-check" pathLength="1" d="M12.5 20.5 l5 5 l10 -11" />
+                      <path class="m-bang" d="M20 12 v11 M20 28.5 v.5" />
+                    </svg>
+                  </span>
+                  <span class="slot-text">
+                    <b class="slot-title">Thu 14:00</b>
+                    <span class="slot-sub">1 slot left</span>
+                  </span>
+                </div>
+                <button class="book" type="button" data-book="b" aria-label="Book the last slot from browser B">Book this slot</button>
+                <p class="status" aria-live="polite">Nothing sent yet.</p>
+              </div>
+              <div class="lat">
+                <label for="lat-b"><span>Latency</span><output id="out-b" for="lat-b">520 ms</output></label>
+                <input id="lat-b" type="range" min="80" max="1200" step="20" value="520" aria-label="Latency of browser B in milliseconds" />
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div class="controls" role="group" aria-label="Race controls">
+          <button class="go" id="race" type="button" aria-label="Race them: send both bookings at once">Race them</button>
+          <fieldset class="mode">
+            <legend class="sr">Interface mode</legend>
+            <label><input type="radio" name="mode" value="optimistic" checked /><span>Optimistic UI</span></label>
+            <label><input type="radio" name="mode" value="server" /><span>Server truth</span></label>
+          </fieldset>
+          <button class="reset" id="reset" type="button">Reset</button>
+        </div>
+
+        <p class="hint">Book in either window · slide latency to change who wins</p>
+      </div>
+
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -4,7 +4,7 @@
 
 ## Before you start
 
-- **Do not edit any `website-prompt.md` by hand.** Every published prompt under `stories/` and `portfolios/` is generated from `source/` by the tools in `tools/`. The same goes for the `package-lock.json` and `reference/` files next to each prompt. Edit the source, then regenerate. The audits fail if a prompt no longer matches its source.
+- **Do not edit any `website-prompt.md` by hand.** Every published prompt under `stories/` and `portfolios/` is generated from `source/` by the tools in `tools/`, and every prompt under `motion/` is generated from its own project folder. The same goes for the `package-lock.json` and `reference/` files next to each prompt. Edit the source, then regenerate. The audits fail if a prompt no longer matches its source.
 - **Python 3.10 or newer.** The tools use only the standard library. CI runs Python 3.12, and both `--audit` commands also pass on 3.10.
 - **Node.js 26.10.0 and npm 11.19.1** for anything that builds or tests a site. The audits don't need Node.
 - **Screenshot baselines are Linux Chromium only.** Chromium is the only browser that compares the three reference PNGs. Firefox and WebKit run only the behavior and layout checks. Capture or compare baselines only on Linux, with the fonts CI uses: install `fonts-dejavu-core fonts-dejavu-mono fonts-ubuntu` and set `FONTCONFIG_FILE=$PWD/.github/fontconfig.xml`. Other platforms render text differently, so don't commit screenshots captured there.
@@ -66,9 +66,25 @@ Portfolio source is in `source/portfolios/`. Each role's title, copy, and projec
    python3 tools/verify_portfolios.py frontend
    ```
 
+## Change a motion portfolio
+
+Each folder in `motion/` is the project itself: edit its `src/`, `tests/` and `spec.md` directly. Only `website-prompt.md` and `preview.png` are generated, so don't edit those by hand. `motion/catalog.json` lists the projects and drives the gallery.
+
+1. Build and test it with its own scripts: `npm run lint`, `npm run build`, then `PORT=<free port> BROWSER=chromium npm test` (also `firefox`, `webkit`). Tests serve `dist/`, so build first.
+2. Keep it self-contained: bundled fonts and assets, pinned versions, a lockfile, no CDN and no requests outside `127.0.0.1`.
+3. Regenerate and verify from the repo root:
+
+   ```sh
+   python3 tools/motion.py exploded-ui --refresh    # rewrite website-prompt.md
+   python3 tools/motion.py exploded-ui --preview    # capture preview.png (Chromium, Linux fonts)
+   python3 tools/motion.py --audit                  # check every prompt, preview and README link
+   ```
+
+   Run previews one project at a time: two captures at once can time out.
+
 ## Change the gallery
 
-The gallery template is in `source/gallery/` (`index.html`, `gallery.css`, `gallery.js`). It's built from the published prompts, so update stories and portfolios first. The build needs Node because it runs `npm ci` and `npm run build` for every live demo. The output directory must be new or empty:
+The gallery template is in `source/gallery/` (`index.html`, `gallery.css`, `gallery.js`). It's built from the published prompts, so update stories, portfolios and motion projects first. The build needs Node because it runs `npm ci` and `npm run build` for every live demo. The output directory must be new or empty:
 
 ```sh
 python3 tools/build_gallery.py --output dist/scroll-studies
@@ -99,6 +115,7 @@ With no category, site, or role, `build.py` and `verify_portfolios.py` process t
    ```sh
    python3 tools/build.py --audit
    python3 tools/verify_portfolios.py --audit
+   python3 tools/motion.py --audit
    python3 tools/check_rebuild.py   # extracts every prompt with rebuild.py
    ```
 

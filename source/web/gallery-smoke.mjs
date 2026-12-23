@@ -8,27 +8,32 @@ if (!gallery) throw new Error('Supply the gallery URL, including its trailing sl
 
 const name = process.env.BROWSER || 'chromium';
 if (!['chromium', 'firefox', 'webkit'].includes(name)) throw new Error(`Unsupported BROWSER: ${name}`);
+const SITES = 59;
+const LIVE = SITES - 1;
 const browser = await playwright[name].launch();
 try {
   const page = await browser.newPage();
   await page.goto(gallery);
   const results = page.locator('#results');
-  await expect(results).toHaveText('47 sites');
+  await expect(results).toHaveText(`${SITES} sites`);
   const routes = await page.locator('.card .launch:not([href^="#"])').evaluateAll(links => links.map(link => link.href));
-  assert.equal(routes.length, 46);
-  assert.equal(new Set(routes).size, 46);
+  assert.equal(routes.length, LIVE);
+  assert.equal(new Set(routes).size, LIVE);
   const downloads = page.locator('.card a[download]');
-  await expect(downloads).toHaveCount(47);
-  await expect(page.getByRole('button', { name: /^Copy prompt:/ })).toHaveCount(47);
+  await expect(downloads).toHaveCount(SITES);
+  await expect(page.getByRole('button', { name: /^Copy prompt:/ })).toHaveCount(SITES);
 
   await page.getByRole('combobox', { name: 'Collection', exact: true }).selectOption('portfolio');
   await expect(results).toHaveText('11 sites');
-  await page.getByRole('combobox', { name: 'Subject or role', exact: true }).selectOption('Frontend Developer');
+  await page.getByRole('combobox', { name: 'Subject or role', exact: true }).selectOption('portfolio:Frontend Developer');
   await expect(results).toHaveText('1 site');
   await page.getByLabel('Find a site').fill('missing title');
   await expect(results).toContainText('No sites match');
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(results).toHaveText('47 sites');
+  await page.getByRole('combobox', { name: 'Collection', exact: true }).selectOption('motion');
+  await expect(results).toHaveText('12 sites');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(results).toHaveText(`${SITES} sites`);
 
   // Only Chromium has clipboard permissions to grant; Playwright rejects them for Firefox and WebKit.
   if (name === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -81,11 +86,12 @@ try {
   for (const url of routes) {
     await page.goto(url);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    if (url.includes('/motion/')) await expect(page.locator('main.page')).toHaveAttribute('data-phase', 'ready', { timeout: 60000 });
   }
   const longPlatform = routes.find(url => url.endsWith('/the-long-platform/'));
   assert.ok((await page.request.get(new URL('penn-station.jpg', longPlatform).href)).ok());
   assert.deepEqual([...errors], []);
-  console.log(`[${name}] Gallery filters, prompt copying and fallback, mobile layout, local quickstart, ZIP download, and all 46 demo routes passed.`);
+  console.log(`[${name}] Gallery filters, prompt copying and fallback, mobile layout, local quickstart, ZIP download, and all ${LIVE} demo routes passed.`);
 } finally {
   await browser.close();
 }

@@ -61,7 +61,7 @@ function update() {
     let visible = 0;
     for (const { element, searchText } of cards) {
       const matches = (!group.value || group.value === element.dataset.group)
-        && (!label.value || label.value === element.dataset.label)
+        && (!label.value || label.value === `${element.dataset.group}:${element.dataset.label}`)
         && words.every(word => searchText.includes(word));
       element.hidden = !matches;
       if (matches) visible++;
@@ -81,7 +81,7 @@ filters.addEventListener('reset', event => {
   label.value = '';
   update();
 });
-for (const link of document.querySelectorAll('nav a[href="#stories"], nav a[href="#portfolios"]')) {
+for (const link of document.querySelectorAll('nav a[href="#stories"], nav a[href="#portfolios"], nav a[href="#motion"]')) {
   link.addEventListener('click', () => filters.reset());
 }
 if (navigator.clipboard) {

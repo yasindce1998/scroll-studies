@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0605" />
+    <meta name="description" content="A backend portfolio where a request is a comet of light crossing six services. Slow one down and watch the bottleneck appear." />
+    <title>Sam Vale — The Life of a Request</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-total-ms="124" data-slowest="database" data-bottleneck="database" data-requests="0" data-inflight="0" data-selected="database">
+      <canvas id="map" aria-hidden="true"></canvas>
+
+      <a class="logo" href="./">Sam Vale</a>
+      <p class="role">Backend Developer</p>
+
+      <header class="title">
+        <h1>The Life of <em>a Request</em></h1>
+        <p class="tagline">What happens after you press submit?</p>
+      </header>
+
+      <section class="readout" aria-label="Request timing">
+        <p class="r-label">Total latency</p>
+        <p class="r-total"><span id="total" aria-hidden="true">124</span><small>ms</small></p>
+        <p class="r-slow" id="culprit" aria-live="polite">Slowest: Database, 64 ms of 124 ms</p>
+        <p class="r-sent">Requests sent <b id="sent">0</b></p>
+      </section>
+
+      <div class="callout" id="callout" aria-hidden="true"><i></i><b>Bottleneck</b><span id="callout-text">64 ms · 52%</span></div>
+      <div class="tip" id="tip" role="tooltip" aria-hidden="true"><b id="tip-name">Gateway</b><span id="tip-ms">8 ms</span><p id="tip-desc"></p></div>
+
+      <section class="dock" aria-label="Request controls">
+        <ol class="nodes" id="nodes" aria-label="Services, in the order a request visits them"></ol>
+        <div class="foot">
+          <div class="inspector" role="group" aria-labelledby="insp-name">
+            <div class="insp-text">
+              <h2 id="insp-name">Database</h2>
+              <p id="insp-desc"></p>
+            </div>
+            <div class="stepper">
+              <button id="less" type="button" aria-label="Remove 10 ms of latency">−</button>
+              <input id="slider" type="range" min="1" max="400" step="1" value="64" aria-label="Latency in milliseconds" />
+              <output id="value" for="slider">64 ms</output>
+              <button id="more" type="button" aria-label="Add 10 ms of latency">+</button>
+              <button id="reset" class="ghost" type="button">Reset</button>
+            </div>
+          </div>
+          <button class="send" id="send" type="button">Send request</button>
+        </div>
+      </section>
+
+      <p class="hint"><span class="wide">Click a service · slow it · send again</span><span class="narrow">Tap · slow · send</span></p>
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

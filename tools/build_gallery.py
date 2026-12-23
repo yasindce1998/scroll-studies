@@ -10,6 +10,8 @@ import shutil
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import json
+
 from build import ROOT, SIZES, editions, run
 from package_portfolios import CATALOG
 from rebuild import extract
@@ -58,7 +60,10 @@ def catalog():
     portfolios = [Entry(PurePosixPath('portfolios', slug), record[0], record[9],
                          'portfolio', record[1], live=slug != 'full-stack')
                   for slug, record in CATALOG.items()]
-    entries = stories + portfolios
+    motion = json.loads((ROOT / 'motion' / 'catalog.json').read_text(encoding='utf-8'))
+    motion = [Entry(PurePosixPath('motion', slug), record['title'], record['description'], 'motion', record['role'])
+              for slug, record in motion.items()]
+    entries = stories + portfolios + motion
     if len({entry.slug for entry in entries}) != len(entries):
         raise ValueError('Gallery entries must have unique slugs for downloads and previews')
     return entries
@@ -66,6 +71,10 @@ def catalog():
 
 def quickstart(entry):
     instructions = 'Edit `src/content.ts` to change the copy.'
+    checks = 'Screenshot comparisons use Linux Chromium baselines.'
+    if entry.group == 'motion':
+        instructions = 'Change the name, role and copy in `index.html`, and the look in `src/style.css`.'
+        checks = 'These checks cover behavior and layout; there are no screenshot baselines.'
     if not entry.live:
         instructions = (
             'The dev server runs the booking API and stores bookings in SQLite. '
@@ -94,7 +103,7 @@ npx playwright install chromium
 npm test
 ```
 
-The tests start their own preview server. Screenshot comparisons use Linux Chromium baselines.
+The tests start their own preview server. {checks}
 
 [Original rebuild prompt]({entry.prompt}) · [Scroll / Studies on GitHub]({REPOSITORY})
 '''
@@ -106,7 +115,8 @@ def package_entry(entry, output, offline):
         prompt = ROOT / entry.path / 'website-prompt.md'
         extract(prompt, project)
         shutil.copyfile(prompt, output / entry.prompt_text)
-        shutil.copyfile(project / 'reference' / SIZES[0], output / entry.preview)
+        image = ROOT / entry.path / 'preview.png' if entry.group == 'motion' else project / 'reference' / SIZES[0]
+        shutil.copyfile(image, output / entry.preview)
         (project / 'README.md').write_text(quickstart(entry), encoding='utf-8')
         shutil.copyfile(ROOT / 'LICENSE', project / 'LICENSE')
         with ZipFile(output / entry.download, 'w', compression=ZIP_DEFLATED) as archive:
@@ -145,20 +155,28 @@ def card(entry):
 </li>'''
 
 
+def option(group, label):
+    return f'<option value="{group}:{escape(label)}">{escape(label)}</option>'
+
+
 def render(entries, output):
     stories = [entry for entry in entries if entry.group == 'story']
     portfolios = [entry for entry in entries if entry.group == 'portfolio']
+    motion = [entry for entry in entries if entry.group == 'motion']
     categories = list(dict.fromkeys(entry.label for entry in stories))
     featured = next(entry for entry in stories if entry.slug == 'cut-on-the-bias')
     full_stack = next(entry for entry in portfolios if not entry.live)
     markers = {
         'STORY_COUNT': str(len(stories)),
         'PORTFOLIO_COUNT': str(len(portfolios)),
+        'MOTION_COUNT': str(len(motion)),
         'ENTRY_COUNT': str(len(entries)),
-        'STORY_OPTIONS': '\n'.join(f'<option>{escape(label)}</option>' for label in categories),
-        'PORTFOLIO_OPTIONS': '\n'.join(f'<option>{escape(entry.label)}</option>' for entry in portfolios),
+        'STORY_OPTIONS': '\n'.join(option('story', label) for label in categories),
+        'PORTFOLIO_OPTIONS': '\n'.join(option('portfolio', entry.label) for entry in portfolios),
         'STORY_CARDS': '\n'.join(map(card, stories)),
         'PORTFOLIO_CARDS': '\n'.join(map(card, portfolios)),
+        'MOTION_OPTIONS': '\n'.join(option('motion', entry.label) for entry in motion),
+        'MOTION_CARDS': '\n'.join(map(card, motion)),
         'FEATURE_PATH': featured.demo,
         'FEATURE_IMAGE': featured.preview,
         'FULL_STACK_ZIP': full_stack.download,

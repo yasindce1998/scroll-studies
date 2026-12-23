@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#031416" />
+    <meta name="description" content="A DevOps portfolio where a build rides a glowing conveyor through four release gates. Ship it, or make a gate fail and watch the rollback." />
+    <title>Jordan Reed — Release Line</title>
+  </head>
+  <body>
+    <main class="page" data-phase="loading" data-stage="idle" data-result="idle" data-runs="0" data-running="false" data-speed="1" data-alarm="off" data-blocked="-1">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="alarm" aria-hidden="true"></div>
+      <a class="logo" href="./">Jordan Reed</a>
+      <p class="role">DevOps Engineer</p>
+
+      <section class="stage" id="stage" aria-label="An isometric conveyor carrying a build through four release gates: Build, Test, Security scan and Deploy">
+        <div class="scene" id="wrap">
+          <svg id="scene" aria-hidden="true" focusable="false"></svg>
+        </div>
+        <p class="stamp" id="stamp" data-tone="idle" aria-hidden="true"><i></i><span id="stampText">Standby</span></p>
+        <p class="runs">Runs <b id="runs">00</b></p>
+      </section>
+
+      <div class="side">
+        <header class="title">
+          <h1><span>Release</span> <span class="accent">Line</span></h1>
+          <p class="tagline">How a release earns its way to production.</p>
+          <i class="hazard" aria-hidden="true"></i>
+          <p class="hint">Ship a build · flip a gate to break it · keys 1–4</p>
+        </header>
+        <p class="status" id="status" aria-live="polite">Build a4f9c21 is queued. Press Ship it to start.</p>
+        <div class="speed" role="group" aria-label="Replay speed">
+          <span class="slabel" aria-hidden="true">Speed</span>
+          <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+          <button type="button" data-speed="1" aria-pressed="true">1×</button>
+          <button type="button" data-speed="2" aria-pressed="false">2×</button>
+          <button type="button" data-speed="4" aria-pressed="false">4×</button>
+        </div>
+      </div>
+
+      <div class="dock">
+        <button class="ship" id="ship" type="button" aria-disabled="false"><span id="shipLabel">Ship it</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4l9 8-9 8M13 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" /></svg></button>
+
+        <ul class="gates" aria-label="Release gates: switch one on to make it fail">
+          <li class="gate" data-i="0" data-state="idle" data-armed="false">
+            <span class="gname"><i class="n">01</i>Build</span>
+            <span class="gstate" id="gs0">Idle</span>
+            <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Make Build fail" data-i="0"><span class="knob"></span><em></em></button>
+          </li>
+          <li class="gate" data-i="1" data-state="idle" data-armed="false">
+            <span class="gname"><i class="n">02</i>Test</span>
+            <span class="gstate" id="gs1">Idle</span>
+            <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Make Test fail" data-i="1"><span class="knob"></span><em></em></button>
+          </li>
+          <li class="gate" data-i="2" data-state="idle" data-armed="false">
+            <span class="gname"><i class="n">03</i>Security scan</span>
+            <span class="gstate" id="gs2">Idle</span>
+            <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Make Security scan fail" data-i="2"><span class="knob"></span><em></em></button>
+          </li>
+          <li class="gate" data-i="3" data-state="idle" data-armed="false">
+            <span class="gname"><i class="n">04</i>Deploy</span>
+            <span class="gstate" id="gs3">Idle</span>
+            <button class="sw" type="button" role="switch" aria-checked="false" aria-label="Make Deploy fail" data-i="3"><span class="knob"></span><em></em></button>
+          </li>
+        </ul>
+
+      </div>
+
+      <a class="pill" href="./">How this page was made →</a>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
