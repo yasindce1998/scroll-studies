@@ -206,13 +206,12 @@ test.describe('without WebGL', () => {
     await expect(page.locator('.page')).toHaveAttribute('data-renderer', 'canvas');
     await page.locator('#threshold').fill('30');
     await expect(page.locator('.page')).toHaveAttribute('data-threshold', '0.30');
-    const painted = await page.evaluate(() => {
+    await expect.poll(() => page.evaluate(() => {
       const canvas = document.querySelector('#field');
       const ctx = canvas.getContext('2d');
       const px = ctx.getImageData(Math.round(canvas.width * 0.7), Math.round(canvas.height * 0.5), 1, 1).data;
       return px[0] + px[1] + px[2];
-    });
-    expect(painted).toBeGreaterThan(40);
+    })).toBeGreaterThan(40);
     expect(errors).toEqual([]);
   });
 });

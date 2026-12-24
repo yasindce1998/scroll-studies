@@ -20,8 +20,10 @@ export function createCanvasField(canvas: HTMLCanvasElement): FieldRenderer {
       width = nextWidth;
       height = nextHeight;
       scale = nextScale;
-      canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
+      const pixelWidth = Math.max(1, Math.round(width * scale));
+      const pixelHeight = Math.max(1, Math.round(height * scale));
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
     },
     draw(frame: FieldFrame) {
