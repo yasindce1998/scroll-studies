@@ -102,7 +102,7 @@ def files_for(site):
     if site['slug'] == 'the-long-platform':
         files['public/penn-station.jpg'] = (SOURCE / 'assets' / 'penn-station.jpg').read_bytes()
     files['src/style.css'] += theme.encode()
-    content = {key: val for key, val in site.items() if key not in ('palette', 'slug')}
+    content = {key: val for key, val in site.items() if key not in ('palette', 'slug', 'motion')}
     types = '''type View = { title: string; note: string; art: string };
 type StoryContent = {
   title: string; deck: string; layout: string; visual: string; cover: string; frames: View[];
@@ -116,6 +116,10 @@ type StoryContent = {
     config = json.dumps(content, ensure_ascii=False, indent=2)
     files['src/content.ts'] = (types + 'export const content: StoryContent = ' + config + ';\n').encode()
     files['tests/behavior.json'] = (json.dumps({key: [view['title'] for view in site[key]] for key in ('frames', 'options')}, ensure_ascii=False, indent=2) + '\n').encode()
+    if site.get('motion'):
+        files.update({f'src/motion.{ext}': (WEB / 'motion' / f'motion.{ext}').read_bytes() for ext in ('ts', 'css')})
+        files['tests/motion.spec.mjs'] = (WEB / 'motion' / 'motion.spec.mjs').read_bytes()
+    script = '<script type="module" src="/src/motion.ts"></script>' if site.get('motion') else ''
     files['index.html'] = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -125,12 +129,19 @@ type StoryContent = {
   <meta name="description" content="{escape(site['deck'], quote=True)}" />
   <title>{escape(site['title'])} — Scroll / Studies</title>
 </head>
-<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script>{script}</body>
 </html>
 '''.encode()
     files.update({name: (json.dumps(value, indent=2) + '\n').encode() for name, value in (('package.json', manifest), ('package-lock.json', lock))})
     files.update({name: (WEB / name).read_bytes() for name in ('playwright.config.mjs', 'tsconfig.json')})
     return files
+
+
+MOTION = '''## Motion layer
+
+Lines drawn without a fill draw themselves. On load, the cover's strokes draw in over about 1.4 seconds, staggered. In the pinned scene, each plate's strokes draw as you scroll through the first half of its quarter and stay drawn, and each plate settles in from a 3.5% zoom. Scrolling upward undraws them in reverse. With reduced motion, below 960 px or below 680 px height, the strokes are simply drawn, with no zoom and no animation. Dashed lines are left alone. All of it lives in `src/motion.ts` and `src/motion.css`, loaded by a second script tag in `index.html`.
+
+'''
 
 
 def write_prompt(category, site, files, destination, reference=None):
@@ -148,7 +159,7 @@ Desktop: a pinned four-plate scene begins at the top of the scroll rail. Each qu
 
 {sequence}
 
-## Interactive activity: {site['demoTitle']}
+{MOTION if site.get('motion') else ''}## Interactive activity: {site['demoTitle']}
 
 {site['demoIntro']} The controls expose {', '.join(option['title'] for option in site['options'])}. Keep the accompanying text readout in sync with the illustration.
 

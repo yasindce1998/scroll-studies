@@ -1440,7 +1440,7 @@ export default defineConfig({
 ```
 
 ## File: `src/field-2d.ts`
-SHA-256: `f9ab91a8bc0299518d7757260b24393d77f6364b79947ae160e7a4e42fa0bf13`
+SHA-256: `b95ae930ce30b19f37c7f66ee25d69d734ec60a7666a14ff9e12e7d706ab2da7`
 
 ```typescript
 import { logit, ramp, sigmoid } from './model';
@@ -1465,8 +1465,10 @@ export function createCanvasField(canvas: HTMLCanvasElement): FieldRenderer {
       width = nextWidth;
       height = nextHeight;
       scale = nextScale;
-      canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
+      const pixelWidth = Math.max(1, Math.round(width * scale));
+      const pixelHeight = Math.max(1, Math.round(height * scale));
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
     },
     draw(frame: FieldFrame) {
@@ -2311,7 +2313,7 @@ h1 span {
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `ad5bca59f6e343723e2fdd576329e5374d5c92845fc16c1b2091213a47cc239c`
+SHA-256: `0bfeeb4c3148eadcd5255311a60dc912a942edad5ba9623441037b1fb02956ef`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -2522,13 +2524,12 @@ test.describe('without WebGL', () => {
     await expect(page.locator('.page')).toHaveAttribute('data-renderer', 'canvas');
     await page.locator('#threshold').fill('30');
     await expect(page.locator('.page')).toHaveAttribute('data-threshold', '0.30');
-    const painted = await page.evaluate(() => {
+    await expect.poll(() => page.evaluate(() => {
       const canvas = document.querySelector('#field');
       const ctx = canvas.getContext('2d');
       const px = ctx.getImageData(Math.round(canvas.width * 0.7), Math.round(canvas.height * 0.5), 1, 1).data;
       return px[0] + px[1] + px[2];
-    });
-    expect(painted).toBeGreaterThan(40);
+    })).toBeGreaterThan(40);
     expect(errors).toEqual([]);
   });
 });
