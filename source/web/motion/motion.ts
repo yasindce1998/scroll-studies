@@ -56,17 +56,8 @@ function apply() {
   document.querySelector<HTMLElement>('.scene-art')?.style.setProperty('--settle', String(1 - draw));
 }
 
-let pending = 0;
-function schedule() {
-  if (pending) return;
-  pending = requestAnimationFrame(() => {
-    pending = 0;
-    apply();
-  });
-}
-
 const root = document.getElementById('root')!;
-new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
+new MutationObserver(apply).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
 reduced.addEventListener('change', apply);
 desktop.addEventListener('change', apply);
 apply();

@@ -704,7 +704,7 @@ SHA-256: `b7b494636b53539f70923a7aca8c6a75a925a4b9eabf30e148bc1a0b2cac9f54`
 ```
 
 ## File: `src/motion.ts`
-SHA-256: `3ee9ad26c6ec7f0af8f218af4345d6fbabae231dd36a4027c267754bc726daba`
+SHA-256: `1610ad0d6d85a7a75e602efc4c048864cc79d66d716363c3f6ee61344599cda7`
 
 ```typescript
 import './motion.css';
@@ -765,17 +765,8 @@ function apply() {
   document.querySelector<HTMLElement>('.scene-art')?.style.setProperty('--settle', String(1 - draw));
 }
 
-let pending = 0;
-function schedule() {
-  if (pending) return;
-  pending = requestAnimationFrame(() => {
-    pending = 0;
-    apply();
-  });
-}
-
 const root = document.getElementById('root')!;
-new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
+new MutationObserver(apply).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
 reduced.addEventListener('change', apply);
 desktop.addEventListener('change', apply);
 apply();
