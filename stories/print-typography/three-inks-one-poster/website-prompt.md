@@ -20,7 +20,7 @@ Compare what happens when only the blue pass moves. The controls expose Aligned,
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py stories/print-typography/three-inks-one-poster/website-prompt.md ./rebuilds/three-inks-one-poster` from the collection root, or create the files from the fenced blocks below. Copy the text exactly; decode `base64` blocks into raw bytes. Every block carries a SHA-256. No runtime asset download is required.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
 3. Run `npx playwright install chromium` if required, then `npm test`. `PORT=4174 npm test` selects another port. The test suite checks layout down to 320 px, narrow and reduced-motion alternatives, keyboard operation, and forward/reverse scroll. Chromium compares the three included Linux baselines.
 4. Optional: `npx playwright install firefox webkit`, then `BROWSER=firefox npm test` and `BROWSER=webkit npm test` for behavior and layout without the Chromium screenshots. On supported Linux distributions use `npx playwright install-deps firefox webkit` if libraries are unavailable.
 
@@ -723,7 +723,7 @@ SHA-256: `7d0f0f4054620dceea0ed5eddf6797e641b8c924795b38073b7351b25e071713`
 ```
 
 ## File: `package.json`
-SHA-256: `d3b7489ae674bc803e6fce71f103c42e9c6fac9892c7c8af766b728959d51ab4`
+SHA-256: `bd1a28dda9b3b5d3c6c70ffe325d7c760880a1a9f3f014a5d1292451e70acb60`
 
 ```json
 {
@@ -732,7 +732,7 @@ SHA-256: `d3b7489ae674bc803e6fce71f103c42e9c6fac9892c7c8af766b728959d51ab4`
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26.10.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -757,7 +757,7 @@ SHA-256: `d3b7489ae674bc803e6fce71f103c42e9c6fac9892c7c8af766b728959d51ab4`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `be264116afea5e2436663317409bbdb78905a240df3f6ad060fadf25f0dd6c40`
+SHA-256: `6ac05e4199388adef0731877f877bcb7ac18b1cbc75b24e77688669123ec1de7`
 
 ```json
 {
@@ -781,7 +781,7 @@ SHA-256: `be264116afea5e2436663317409bbdb78905a240df3f6ad060fadf25f0dd6c40`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {

@@ -221,7 +221,7 @@ The repo forbids third-party requests, so the build differs from section 1 in th
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/point-cloud-bust/website-prompt.md ./rebuilds/point-cloud-bust` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -262,7 +262,7 @@ SHA-256: `7ea71a26757b6e01497244d640a162ad5e0570308c180e20f780bf26f84a0b2b`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `141ac246aada6e5620abd76ced07841bd1f87a120650c26f6d772427d6bba842`
+SHA-256: `9ea782e198e0c84b6fe4765a7d1af151baf14413fd4d04a915da30c4cc0e5129`
 
 ```json
 {
@@ -284,7 +284,7 @@ SHA-256: `141ac246aada6e5620abd76ced07841bd1f87a120650c26f6d772427d6bba842`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1557,7 +1557,7 @@ SHA-256: `141ac246aada6e5620abd76ced07841bd1f87a120650c26f6d772427d6bba842`
 ```
 
 ## File: `package.json`
-SHA-256: `14966af67b7e3dd5a773b6c863ba01dcc1d4548dcc976122f8af25e726028a8c`
+SHA-256: `0739003c92d65f8f85dc2a340d3774db1bbb8e45332d5b1998e6273794b94ae0`
 
 ```json
 {
@@ -1566,7 +1566,7 @@ SHA-256: `14966af67b7e3dd5a773b6c863ba01dcc1d4548dcc976122f8af25e726028a8c`
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26.10.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",

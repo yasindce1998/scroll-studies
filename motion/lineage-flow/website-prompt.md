@@ -83,7 +83,7 @@ With `prefers-reduced-motion: reduce` the page is ready at once, the total shows
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/lineage-flow/website-prompt.md ./rebuilds/lineage-flow` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -151,7 +151,7 @@ SHA-256: `2929902d26666abeaeda57f670e1e0d334ea971e4e6cd9f3933e5c1e27e50774`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `cf509ed3e7ba4720ddffe07e01be99944fa1d0f5df961dfaf9afaabb6d0717e8`
+SHA-256: `de3ba72c49746a1e463f3b12734d336381bf825e0dcb1daa32621f1772d78c13`
 
 ```json
 {
@@ -169,7 +169,7 @@ SHA-256: `cf509ed3e7ba4720ddffe07e01be99944fa1d0f5df961dfaf9afaabb6d0717e8`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1379,7 +1379,7 @@ SHA-256: `cf509ed3e7ba4720ddffe07e01be99944fa1d0f5df961dfaf9afaabb6d0717e8`
 ```
 
 ## File: `package.json`
-SHA-256: `2753059338f24101afb1755a25fd8c8ceaa5aa6e8318cc8fdabcc25b6ca4ef98`
+SHA-256: `3381708864ca50270e8940bc1778c9f95d9b4870a1306f5782854b6d280fc48f`
 
 ```json
 {
@@ -1387,7 +1387,7 @@ SHA-256: `2753059338f24101afb1755a25fd8c8ceaa5aa6e8318cc8fdabcc25b6ca4ef98`
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.10.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",

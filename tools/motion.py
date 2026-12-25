@@ -4,15 +4,13 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
-import os
 from pathlib import Path
-import shutil
-import socket
 import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from _runner import build, free_port, run
 from rebuild import block, extract
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,7 +52,7 @@ def prompt_text(slug: str) -> str:
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py {path} ./rebuilds/{slug}` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -92,28 +90,8 @@ def audit(slug: str) -> str:
     return f'{slug}: {count} verified files'
 
 
-def run(directory: Path, *command: str, **env: str) -> str:
-    result = subprocess.run(command, cwd=directory, env={**os.environ, **env}, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, check=False)
-    if result.returncode:
-        raise RuntimeError(f'{directory.name}: {" ".join(command)} failed\n{result.stdout}')
-    return result.stdout
-
-
-def free_port() -> str:
-    with socket.socket() as listener:
-        listener.bind(('127.0.0.1', 0))
-        return str(listener.getsockname()[1])
-
-
-def build(project: Path, offline: bool) -> None:
-    run(project, 'npm', 'ci', '--no-audit', '--no-fund', *(['--offline'] if offline else []))
-    run(project, 'npm', 'run', 'lint')
-    run(project, 'npm', 'run', 'build')
-
-
 def capture_preview(project: Path, destination: Path) -> None:
-    port = free_port()
+    port = str(free_port())
     server = subprocess.Popen(['npm', 'run', 'preview', '--', '--port', port], cwd=project,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:

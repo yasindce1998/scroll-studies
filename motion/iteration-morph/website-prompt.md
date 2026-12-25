@@ -115,7 +115,7 @@ There are no network requests and no external assets. Fonts are committed under 
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/iteration-morph/website-prompt.md ./rebuilds/iteration-morph` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -226,7 +226,7 @@ SHA-256: `5b8f43565ed9448384de87d68aa5842d124b841d346a1b18ee88fbbcb2d2fed5`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `0f402f52b906f5ee37f43927691d8119482f73bbcf5493fcf3e92a558922fd7a`
+SHA-256: `9cb36240532449aa127aaf752940718704442b4b1323cfbfcfd5a0e3acfc7f2b`
 
 ```json
 {
@@ -244,7 +244,7 @@ SHA-256: `0f402f52b906f5ee37f43927691d8119482f73bbcf5493fcf3e92a558922fd7a`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1454,7 +1454,7 @@ SHA-256: `0f402f52b906f5ee37f43927691d8119482f73bbcf5493fcf3e92a558922fd7a`
 ```
 
 ## File: `package.json`
-SHA-256: `bf43420f019716a7d1d8cf718ee73b0002d5be1a311312e71cf07c2220f95f41`
+SHA-256: `19a4329467afa65e3ec23a1f95dc353eb10a8ce3700c0f617269e58e3ea448a1`
 
 ```json
 {
@@ -1462,7 +1462,7 @@ SHA-256: `bf43420f019716a7d1d8cf718ee73b0002d5be1a311312e71cf07c2220f95f41`
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.10.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",

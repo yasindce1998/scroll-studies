@@ -29,6 +29,8 @@ def assemble(slug: str, capture: bool, destination: Path | None = None) -> None:
     lockfile = json.loads((SOURCE / 'package-lock.json').read_text())
     package['name'] = lockfile['name'] = lockfile['packages']['']['name'] = f'scrolltide-{slug}'
     if slug == 'full-stack':
+        package['engines'] = {'node': '>=26.10.0'}
+        lockfile['packages']['']['engines'] = {'node': '>=26.10.0'}
         package['scripts']['dev'] = 'node server.mjs dev'
         package['scripts']['preview'] = 'node server.mjs preview'
     index_html = f'''<!doctype html>
@@ -81,6 +83,7 @@ def assemble(slug: str, capture: bool, destination: Path | None = None) -> None:
         for shot in sorted(reference.glob('*.png')):
             files[f'reference/{shot.name}'] = shot.read_bytes()
         files['reference/README.md'] = (reference / 'README.md').read_text()
+    node_version = 'Node.js 26.10.0 and npm 11.19.1' if slug == 'full-stack' else 'Node.js 22+ and npm'
     intro_text = f'''# {title.upper()} — {role} Portfolio Rebuild Prompt
 
 Restore this finished site in the current empty project directory. Each `## File:` block is authoritative for its path. Write all text verbatim, excluding fences; decode base64 blocks to bytes. Preserve the supplied lockfile, implementation, copy, accessibility attributes, and artwork. Every illustration is local inline SVG or HTML/CSS. There is no asset download or external runtime dependency.
@@ -94,7 +97,7 @@ The project is an editable sample portfolio. Identity, contact, and project copy
 ## Build and verify
 
 1. Extract every file below. If the companion extractor is available, run `python3 tools/rebuild.py portfolios/{slug}/website-prompt.md ./rebuilds/{slug}` from the repository root, then enter the new directory. The extractor verifies every SHA-256. The prompt can also be used on its own by writing each block.
-2. Use Node.js 26.10.0 and npm 11.19.1, then run `npm ci`, `npm run lint`, and `npm run build`.
+2. Use {node_version}, then run `npm ci`, `npm run lint`, and `npm run build`.
 3. Install the pinned test browser with `npx playwright install chromium` if it is not cached. Run `npm test`; the suite starts a production preview on port 4173 (`PORT` can select a different port for tests). For manual inspection run `npm run preview`.
 4. Use the included headless Chromium baselines at device scale 1. For a platform with different system fonts, report visual discrepancies separately; don't regenerate the supplied screenshots as a substitute for checking them.
 5. Optional cross-browser verification: install with `npx playwright install firefox webkit`, then run `BROWSER=firefox npm test` and `BROWSER=webkit npm test`. Both configurations run the behavior and layout checks. Screenshot assertions use Chromium only.

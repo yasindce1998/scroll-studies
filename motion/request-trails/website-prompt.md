@@ -115,7 +115,7 @@ If Canvas 2D is unavailable the map is not drawn (the draw step returns early) a
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/request-trails/website-prompt.md ./rebuilds/request-trails` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -185,7 +185,7 @@ SHA-256: `3c1010a885454a9f33f241e7be37c907d53003f584a416aa06b624a3c79ed0d0`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `5e832cd5da918f0f25e8c101b7440ff5d37a41062550e5c2d657ed2345b05c61`
+SHA-256: `57262b7d8de4612123b80f6d8e5a360ad3c13e87bff26ab65b446cb00066d19d`
 
 ```json
 {
@@ -203,7 +203,7 @@ SHA-256: `5e832cd5da918f0f25e8c101b7440ff5d37a41062550e5c2d657ed2345b05c61`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1413,7 +1413,7 @@ SHA-256: `5e832cd5da918f0f25e8c101b7440ff5d37a41062550e5c2d657ed2345b05c61`
 ```
 
 ## File: `package.json`
-SHA-256: `e04e81d671ce59f1b866335fe14d3352e095c9c8a0a180c97b0105b7db04fe88`
+SHA-256: `0f26bf0cb914c82101cb9caece1c477be7497d38c0405d2ea38dcf2f8f28796b`
 
 ```json
 {
@@ -1421,7 +1421,7 @@ SHA-256: `e04e81d671ce59f1b866335fe14d3352e095c9c8a0a180c97b0105b7db04fe88`
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.10.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",

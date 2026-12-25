@@ -89,14 +89,14 @@ If WebGL2 is unavailable, or the shader fails to compile or link, the page repla
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/decision-field/website-prompt.md ./rebuilds/decision-field` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
 ## Source files
 
 ## File: `index.html`
-SHA-256: `26df289fd0f4c967d52e48b418bdbbe3f76b6a3a56a2eea6b412a4b74357fa73`
+SHA-256: `4a5e71e314373bd074c977d389fefe8e4d535302f451e13d676bac458e226b6b`
 
 ```html
 <!doctype html>
@@ -123,12 +123,12 @@ SHA-256: `26df289fd0f4c967d52e48b418bdbbe3f76b6a3a56a2eea6b412a4b74357fa73`
       </section>
 
       <section class="side" aria-label="Decision controls and readout">
-        <div class="stats" aria-live="polite">
+        <dl class="stats" aria-live="polite">
           <div class="stat fp"><dt><span class="long">False positives</span><span class="short">FP</span></dt><dd id="fp">10</dd></div>
           <div class="stat fn"><dt><span class="long">False negatives</span><span class="short">FN</span></dt><dd id="fn">17</dd></div>
           <div class="stat"><dt>Precision</dt><dd id="precision">0.50</dd></div>
           <div class="stat"><dt>Recall</dt><dd id="recall">0.50</dd></div>
-        </div>
+        </dl>
 
         <div class="threshold">
           <div class="threshold-head">
@@ -160,7 +160,7 @@ SHA-256: `26df289fd0f4c967d52e48b418bdbbe3f76b6a3a56a2eea6b412a4b74357fa73`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `5a773ab71e79eeeca965a04affb983cd8c0a1b69ea182d5fba0a6f90cfbfdf2c`
+SHA-256: `b4711cc4986ddd56ca905377643a508b3a65fd13f6a5edb3183474aa1325f3c1`
 
 ```json
 {
@@ -178,7 +178,7 @@ SHA-256: `5a773ab71e79eeeca965a04affb983cd8c0a1b69ea182d5fba0a6f90cfbfdf2c`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1388,7 +1388,7 @@ SHA-256: `5a773ab71e79eeeca965a04affb983cd8c0a1b69ea182d5fba0a6f90cfbfdf2c`
 ```
 
 ## File: `package.json`
-SHA-256: `49b5302c098c0eff9bf61831304db3a22eb99ba7d346fccc235ed35de6c5b6d7`
+SHA-256: `eaff9372184721074c79a215315386c549b0b4065075a3d3358bb1fe2fad2e27`
 
 ```json
 {
@@ -1396,7 +1396,7 @@ SHA-256: `49b5302c098c0eff9bf61831304db3a22eb99ba7d346fccc235ed35de6c5b6d7`
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.10.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",
@@ -2103,7 +2103,7 @@ export function ramp(t: number, out: [number, number, number]) {
 ```
 
 ## File: `src/style.css`
-SHA-256: `59652fafd9442f82cb1695060230a3addb0fbdd7a7358249924ca051b7efad3e`
+SHA-256: `1d203d619251216300129c5ddef8227973df153359d4ae19ed5c8019a2688867`
 
 ```css
 :root {
@@ -2190,7 +2190,7 @@ h1 span {
 }
 .page[data-phase="ready"] .side { translate: 0 -50%; }
 
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-radius: 10px; overflow: hidden; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: var(--line); border-radius: 10px; overflow: hidden; }
 .stat { margin: 0; padding: 12px 12px 13px; background: #0c0a1a; }
 .stat dt { font: 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .stat dt .short { display: none; }

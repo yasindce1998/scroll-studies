@@ -6,16 +6,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from html import escape
 from importlib import import_module
 import json
-import os
 from pathlib import Path
 import re
 import shutil
-import socket
-import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
+from _runner import build, free_port, run
 from package_portfolios import CATALOG as PORTFOLIO_CATALOG
 from rebuild import block, extract
 
@@ -34,27 +32,6 @@ CATEGORIES = {
     'history-archaeology': 'History & Archaeology', 'data-journalism': 'Data Journalism',
 }
 SIZES = ('1440x900-hero.png', '1440x900-scene.png', '390x844-demo.png')
-
-
-def run(directory, *command, **overrides):
-    environment = {**os.environ, **overrides}
-    result = subprocess.run(command, cwd=directory, env=environment, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, check=False)
-    if result.returncode:
-        raise RuntimeError(f'{" ".join(command)} failed\n{result.stdout}')
-    return result.stdout
-
-
-def build(project, offline):
-    run(project, 'npm', 'ci', '--no-audit', '--no-fund', *(['--offline'] if offline else []))
-    run(project, 'npm', 'run', 'lint')
-    run(project, 'npm', 'run', 'build')
-
-
-def free_port():
-    with socket.socket() as listener:
-        listener.bind(('127.0.0.1', 0))
-        return str(listener.getsockname()[1])
 
 
 def editions(selection=()):
@@ -166,7 +143,7 @@ Desktop: a pinned four-plate scene begins at the top of the scroll rail. Each qu
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py {name} ./rebuilds/{site['slug']}` from the collection root, or create the files from the fenced blocks below. Copy the text exactly; decode `base64` blocks into raw bytes. Every block carries a SHA-256. No runtime asset download is required.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
 3. Run `npx playwright install chromium` if required, then `npm test`. `PORT=4174 npm test` selects another port. The test suite checks layout down to 320 px, narrow and reduced-motion alternatives, keyboard operation, and forward/reverse scroll. Chromium compares the three included Linux baselines.
 4. Optional: `npx playwright install firefox webkit`, then `BROWSER=firefox npm test` and `BROWSER=webkit npm test` for behavior and layout without the Chromium screenshots. On supported Linux distributions use `npx playwright install-deps firefox webkit` if libraries are unavailable.
 
