@@ -4880,7 +4880,7 @@ h1 {
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `33dad304966c459fb02dee8fe6dc955f517be289874349cc83e6ea33d33726a1`
+SHA-256: `e4bbaa403ef88c18ebbb30f5bfd1703e0e1937b6b243f195792651ec328f2f7f`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -4888,6 +4888,15 @@ import { expect, test } from '@playwright/test';
 const viewports = [[320, 568], [390, 844], [768, 1024], [1440, 900], [844, 390]];
 
 const ready = page => expect(page.locator('.page')).toHaveAttribute('data-phase', 'ready');
+const settle = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(
+    document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition)
+      .map(animation => animation.finished.catch(() => null)),
+  );
+});
 const state = page => page.locator('.page').getAttribute('data-state');
 const verifiedCount = page => page.locator('.page').getAttribute('data-verified');
 const clockSeconds = async page => Number(await page.locator('.page').getAttribute('data-clock-seconds'));
@@ -4903,7 +4912,7 @@ test('no console errors, no third-party requests, no sideways scroll', async ({ 
   await ready(page);
   await page.getByRole('button', { name: 'Trigger outage' }).click();
   await expect(page.locator('.page')).toHaveAttribute('data-state', 'outage');
-  await page.waitForTimeout(400);
+  await settle(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1440);
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
@@ -4914,7 +4923,7 @@ for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await ready(page);
-    await page.waitForTimeout(1200);
+    await settle(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     const documentHeight = await page.evaluate(() => document.documentElement.scrollHeight);
     for (const selector of ['h1', '.logo', '.clock', '.actions', '.pill', '.cards']) {

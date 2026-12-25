@@ -2457,7 +2457,7 @@ h1 em { font-style: italic; }
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `735db2ef1121d250396a7f54a8fd11b879e2f04deaf90ae1dd93249444d4c06d`
+SHA-256: `c92e962b49cfc58d984bf93194477601f8efed6147c25daae16d9c46f5fac9f2`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -2465,6 +2465,15 @@ import { expect, test } from '@playwright/test';
 const viewports = [[320, 568], [390, 844], [768, 1024], [1440, 900], [844, 390]];
 
 const ready = page => expect(page.locator('.page')).toHaveAttribute('data-phase', 'ready');
+const settle = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(
+    document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition)
+      .map(animation => animation.finished.catch(() => null)),
+  );
+});
 const total = page => page.locator('.page').getAttribute('data-total-ms').then(Number);
 
 test('no console errors, no third-party requests, no sideways scroll', async ({ page }) => {
@@ -2486,7 +2495,7 @@ for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await ready(page);
-    await page.waitForTimeout(1500);
+    await settle(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const selector of ['h1', '.logo', '.dock', '.send', '.pill', '.readout']) {
       const box = await page.locator(selector).boundingBox();

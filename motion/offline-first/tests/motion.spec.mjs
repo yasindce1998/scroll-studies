@@ -4,6 +4,15 @@ const viewports = [[320, 568], [390, 844], [768, 1024], [1440, 900], [844, 390]]
 const TRIP = 'Trip plan: Lisbon, 3 nights';
 
 const ready = page => expect(page.locator('.page')).toHaveAttribute('data-phase', 'ready');
+const settle = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(
+    document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition)
+      .map(animation => animation.finished.catch(() => null)),
+  );
+});
 const attr = (page, name) => page.locator('.page').getAttribute(name);
 
 async function addNote(page, text) {
@@ -38,7 +47,7 @@ for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await ready(page);
-    await page.waitForTimeout(1500);
+    await settle(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const selector of ['h1', '.logo', '.switch', '.sync', '.pill']) {
       const box = await page.locator(selector).first().boundingBox();

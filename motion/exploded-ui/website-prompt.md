@@ -1895,7 +1895,7 @@ h1 {
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `343a5a9b2c5dcb8fd3f4b4342fdc83596a572e64a9c46899cc23de3f7750fdcb`
+SHA-256: `098a05609c31f5eeace00c78de469243cce1bd4e3bbb757eda943955aa459137`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -1904,6 +1904,15 @@ const viewports = [[320, 568], [390, 844], [768, 1024], [1440, 900], [844, 390]]
 const names = ['Canvas', 'Layout', 'Surfaces', 'Content', 'Type', 'Controls', 'Motion & focus'];
 
 const ready = page => expect(page.locator('.page')).toHaveAttribute('data-phase', 'ready');
+const settle = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(
+    document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition)
+      .map(animation => animation.finished.catch(() => null)),
+  );
+});
 const spread = async page => Number(await page.locator('#stack').getAttribute('data-spread'));
 
 test('no console errors, no third-party requests, no sideways scroll', async ({ page }) => {
@@ -1924,7 +1933,7 @@ for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await ready(page);
-    await page.waitForTimeout(1500);
+    await settle(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const selector of ['h1', '.logo', '.controls', '.pill']) {
       const box = await page.locator(selector).boundingBox();
