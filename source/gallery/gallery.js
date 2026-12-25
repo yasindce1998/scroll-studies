@@ -16,9 +16,15 @@ function enablePromptCopy(card) {
   const button = card.querySelector('.copy-prompt');
   const promptLink = card.querySelector('.prompt-text');
   const status = card.querySelector('.copy-status');
+  const defaultLabel = button.textContent;
+  let resetTimer = null;
 
   button.addEventListener('click', async () => {
     if (button.getAttribute('aria-disabled') === 'true') return;
+    if (resetTimer) {
+      clearTimeout(resetTimer);
+      resetTimer = null;
+    }
     button.setAttribute('aria-disabled', 'true');
     status.textContent = 'Copying prompt…';
     try {
@@ -36,8 +42,14 @@ function enablePromptCopy(card) {
         await navigator.clipboard.writeText(await text);
       }
       promptLink.hidden = true;
+      button.textContent = 'Copied';
       status.textContent = 'Prompt copied to clipboard.';
+      resetTimer = setTimeout(() => {
+        button.textContent = defaultLabel;
+        resetTimer = null;
+      }, 2000);
     } catch {
+      button.textContent = defaultLabel;
       promptLink.hidden = false;
       status.textContent = 'Couldn’t copy. Try again or open the prompt to copy it manually.';
     } finally {
@@ -49,7 +61,29 @@ function enablePromptCopy(card) {
   button.hidden = false;
 }
 
-function update() {
+function readFiltersFromURL() {
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q');
+  const g = params.get('group');
+  const l = params.get('label');
+  if (q !== null) query.value = q;
+  if (g !== null && [...group.options].some(option => option.value === g)) group.value = g;
+  if (l !== null && [...label.options].some(option => option.value === l)) label.value = l;
+}
+
+function writeFiltersToURL() {
+  const params = new URLSearchParams();
+  if (query.value.trim()) params.set('q', query.value.trim());
+  if (group.value) params.set('group', group.value);
+  if (label.value) params.set('label', label.value);
+  const search = params.toString();
+  const next = `${location.pathname}${search ? `?${search}` : ''}${location.hash}`;
+  if (next !== `${location.pathname}${location.search}${location.hash}`) {
+    history.replaceState(null, '', next);
+  }
+}
+
+function update(syncURL = true) {
   const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   for (const options of label.querySelectorAll('optgroup')) {
     options.disabled = Boolean(group.value && group.value !== options.dataset.group);
@@ -70,16 +104,17 @@ function update() {
     count += visible;
   }
   results.textContent = count ? `${count} ${count === 1 ? 'site' : 'sites'}` : 'No sites match. Try clearing the filters.';
+  if (syncURL) writeFiltersToURL();
 }
 
-filters.addEventListener('input', update);
+filters.addEventListener('input', () => update(true));
 filters.addEventListener('submit', event => event.preventDefault());
 filters.addEventListener('reset', event => {
   event.preventDefault();
   query.value = '';
   group.value = '';
   label.value = '';
-  update();
+  update(true);
 });
 for (const link of document.querySelectorAll('nav a[href="#stories"], nav a[href="#portfolios"], nav a[href="#motion"]')) {
   link.addEventListener('click', () => filters.reset());
@@ -87,5 +122,6 @@ for (const link of document.querySelectorAll('nav a[href="#stories"], nav a[href
 if (navigator.clipboard) {
   for (const card of document.querySelectorAll('.card')) enablePromptCopy(card);
 }
+readFiltersFromURL();
 toolbar.hidden = false;
-update();
+update(false);

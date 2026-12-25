@@ -1621,7 +1621,7 @@ export const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
 ```
 
 ## File: `src/flow.ts`
-SHA-256: `3e0d9a1419c524feee75baeb6264406feec60b28a30f10b724100484f6c43dbe`
+SHA-256: `4498f46f73820575c3541d8644ccc591db7679fade72e2c6dbc72a38a91c3c58`
 
 ```typescript
 import { COLORS, COLUMN_NAMES, LINKS, SLA_HOURS, STALE_AGE_HOURS, arrival, nodeById, nodeRows, type LinkDef } from './data';
@@ -1798,8 +1798,10 @@ export class Flow {
 
   resize(width: number, height: number, reserve: number) {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    this.canvas.width = Math.round(width * dpr);
-    this.canvas.height = Math.round(height * dpr);
+    const pixelWidth = Math.round(width * dpr);
+    const pixelHeight = Math.round(height * dpr);
+    if (this.canvas.width !== pixelWidth) this.canvas.width = pixelWidth;
+    if (this.canvas.height !== pixelHeight) this.canvas.height = pixelHeight;
     this.canvas.style.width = `${width}px`;
     this.canvas.style.height = `${height}px`;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

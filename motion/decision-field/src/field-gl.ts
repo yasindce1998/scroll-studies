@@ -120,8 +120,10 @@ export function createGlField(canvas: HTMLCanvasElement): FieldRenderer | null {
     resize(width, height, nextScale) {
       scale = nextScale;
       viewHeight = height;
-      canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
+      const pixelWidth = Math.max(1, Math.round(width * scale));
+      const pixelHeight = Math.max(1, Math.round(height * scale));
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
     },
     draw(frame: FieldFrame) {

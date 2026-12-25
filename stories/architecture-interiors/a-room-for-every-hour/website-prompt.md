@@ -710,7 +710,7 @@ SHA-256: `b7a23bb80ea7b8acdc998f386652a11ba516f21bca931696c6137c64ba6826b2`
 ```
 
 ## File: `src/motion.ts`
-SHA-256: `1af1db572c18444fcd75c44b6046cd7272ddd2dec744c36c8f97ee07f7e9bb43`
+SHA-256: `3ee9ad26c6ec7f0af8f218af4345d6fbabae231dd36a4027c267754bc726daba`
 
 ```typescript
 import './motion.css';
@@ -743,6 +743,8 @@ function dots(svg: Element | null) {
 function clear() {
   document.querySelectorAll<SVGPathElement>('[data-draw]').forEach(path => {
     path.removeAttribute('data-draw');
+    path.removeAttribute('pathLength');
+    path.style.removeProperty('--i');
     path.style.removeProperty('stroke-dashoffset');
   });
   document.querySelectorAll<SVGCircleElement>('[data-dot]').forEach(dot => {
@@ -769,8 +771,17 @@ function apply() {
   document.querySelector<HTMLElement>('.scene-art')?.style.setProperty('--settle', String(1 - draw));
 }
 
+let pending = 0;
+function schedule() {
+  if (pending) return;
+  pending = requestAnimationFrame(() => {
+    pending = 0;
+    apply();
+  });
+}
+
 const root = document.getElementById('root')!;
-new MutationObserver(apply).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
+new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
 reduced.addEventListener('change', apply);
 desktop.addEventListener('change', apply);
 apply();

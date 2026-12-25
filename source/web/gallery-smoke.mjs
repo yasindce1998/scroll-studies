@@ -32,8 +32,12 @@ try {
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await page.getByRole('combobox', { name: 'Collection', exact: true }).selectOption('motion');
   await expect(results).toHaveText('12 sites');
+  await expect(page).toHaveURL(/\?group=motion$/);
+  await page.reload();
+  await expect(results).toHaveText('12 sites');
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(results).toHaveText(`${SITES} sites`);
+  await expect(page).toHaveURL(gallery);
 
   // Only Chromium has clipboard permissions to grant; Playwright rejects them for Firefox and WebKit.
   if (name === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -48,6 +52,7 @@ try {
   await copy.focus();
   await page.keyboard.press('Enter');
   await expect(copyStatus).toHaveText('Prompt copied to clipboard.');
+  await expect(copy).toHaveText('Copied');
   // WebKit does not let automation read the clipboard back, so it relies on the status message alone.
   if (name !== 'webkit') {
     assert.ok(await page.evaluate(async expected => await navigator.clipboard.readText() === expected, original),
@@ -59,10 +64,12 @@ try {
   await page.route(promptURL, abortPrompt);
   await copy.click();
   await expect(copyStatus).toContainText('Couldn’t copy.');
+  await expect(copy).toHaveText('Copy prompt');
   await expect(prompt).toBeVisible();
   await page.unroute(promptURL, abortPrompt);
   await copy.click();
   await expect(copyStatus).toHaveText('Prompt copied to clipboard.');
+  await expect(copy).toHaveText('Copied');
   await expect(prompt).toBeHidden();
 
   await page.setViewportSize({ width: 320, height: 568 });

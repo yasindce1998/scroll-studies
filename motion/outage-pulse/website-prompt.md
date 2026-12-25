@@ -4284,7 +4284,7 @@ setTimeout(() => {
 ```
 
 ## File: `src/monitor.ts`
-SHA-256: `8d74b690fda92bdd7c93f63b09ebead397c37b6959f9aee1e141aecc7888afa9`
+SHA-256: `60e346a2a4044c47531b1e75cb9c24f710a83d9d245f46e2dd7fc59f7bf4d714`
 
 ```typescript
 type Rgb = readonly [number, number, number];
@@ -4353,10 +4353,15 @@ export class Monitor {
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(rect.width * this.dpr);
     const h = Math.round(rect.height * this.dpr);
-    this.canvas.width = w;
-    this.canvas.height = h;
-    this.trailCanvas.width = w;
-    this.trailCanvas.height = h;
+    if (this.canvas.width !== w) this.canvas.width = w;
+    if (this.canvas.height !== h) this.canvas.height = h;
+    if (this.trailCanvas.width !== w || this.trailCanvas.height !== h) {
+      this.trailCanvas.width = w;
+      this.trailCanvas.height = h;
+    } else {
+      this.trail.setTransform(1, 0, 0, 1, 0, 0);
+      this.trail.clearRect(0, 0, w, h);
+    }
     this.cols = Math.max(GAP * 2, Math.round(rect.width));
     this.wave = new Float32Array(this.cols);
     this.level = new Float32Array(this.cols);

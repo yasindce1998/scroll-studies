@@ -1518,7 +1518,7 @@ export function createCanvasField(canvas: HTMLCanvasElement): FieldRenderer {
 ```
 
 ## File: `src/field-gl.ts`
-SHA-256: `6a10f95c9ff31ba6bff79ac4751fa8f97414a47085484a37b8f44814066022c5`
+SHA-256: `c6fb3ca5f2710257aa34bcea8a3560b742a16a0c26cf18af04274364f44d4b32`
 
 ```typescript
 import { MODEL, RAMP_T, rampRgb } from './model';
@@ -1643,8 +1643,10 @@ export function createGlField(canvas: HTMLCanvasElement): FieldRenderer | null {
     resize(width, height, nextScale) {
       scale = nextScale;
       viewHeight = height;
-      canvas.width = Math.max(1, Math.round(width * scale));
-      canvas.height = Math.max(1, Math.round(height * scale));
+      const pixelWidth = Math.max(1, Math.round(width * scale));
+      const pixelHeight = Math.max(1, Math.round(height * scale));
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
     },
     draw(frame: FieldFrame) {

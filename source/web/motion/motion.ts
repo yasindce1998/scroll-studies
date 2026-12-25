@@ -28,6 +28,8 @@ function dots(svg: Element | null) {
 function clear() {
   document.querySelectorAll<SVGPathElement>('[data-draw]').forEach(path => {
     path.removeAttribute('data-draw');
+    path.removeAttribute('pathLength');
+    path.style.removeProperty('--i');
     path.style.removeProperty('stroke-dashoffset');
   });
   document.querySelectorAll<SVGCircleElement>('[data-dot]').forEach(dot => {
@@ -54,8 +56,17 @@ function apply() {
   document.querySelector<HTMLElement>('.scene-art')?.style.setProperty('--settle', String(1 - draw));
 }
 
+let pending = 0;
+function schedule() {
+  if (pending) return;
+  pending = requestAnimationFrame(() => {
+    pending = 0;
+    apply();
+  });
+}
+
 const root = document.getElementById('root')!;
-new MutationObserver(apply).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
+new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-progress'] });
 reduced.addEventListener('change', apply);
 desktop.addEventListener('change', apply);
 apply();
