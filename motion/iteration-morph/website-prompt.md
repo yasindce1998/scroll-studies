@@ -6955,7 +6955,7 @@ export function sample(t: number): Record<string, string> {
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `7cc258230f4c28e01b09cf09e7afb421692388d65b4aed1c40d7d6fdfc33908b`
+SHA-256: `a6b47285a7428d461983f6274df53bb311380bad003cf76c17bd04af04d78485`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -6971,6 +6971,16 @@ async function settle(page) {
   await expect.poll(() => iteration(page), { timeout: 12_000 }).toBe('5');
 }
 
+const transitionsSettled = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(
+    document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition)
+      .map(animation => animation.finished.catch(() => null)),
+  );
+});
+
 test('no console errors, no third-party requests, no sideways scroll', async ({ page }) => {
   const errors = [];
   const external = [];
@@ -6980,7 +6990,7 @@ test('no console errors, no third-party requests, no sideways scroll', async ({ 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await ready(page);
-  await page.waitForTimeout(800);
+  await transitionsSettled(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(errors).toEqual([]);
   expect(external).toEqual([]);

@@ -2203,7 +2203,7 @@ h1 .accent { color: var(--yellow); }
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `08604c49cd17b76d71a70bccc863a2556258400c597380315d6c406ffa70ef0f`
+SHA-256: `29b6f61a8ca793f1273b3a2039a4e4f612f821ef55f6a990e4e76c5f9dd14502`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -2211,6 +2211,15 @@ import { expect, test } from '@playwright/test';
 const viewports = [[320, 568], [390, 844], [768, 1024], [1440, 900], [844, 390]];
 
 const ready = page => expect(page.locator('.page')).toHaveAttribute('data-phase', 'ready');
+const settle = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(
+    document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition)
+      .map(animation => animation.finished.catch(() => null)),
+  );
+});
 const result = page => page.locator('.page').getAttribute('data-result');
 const stage = page => page.locator('.page').getAttribute('data-stage');
 const runs = page => page.locator('.page').getAttribute('data-runs');
@@ -2239,7 +2248,7 @@ for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await ready(page);
-    await page.waitForTimeout(1200);
+    await settle(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     for (const selector of ['h1', '.logo', '.ship', '.gates', '.pill', '#scene']) {
       const box = await page.locator(selector).boundingBox();

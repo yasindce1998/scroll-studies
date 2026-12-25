@@ -11,6 +11,16 @@ async function settle(page) {
   await expect.poll(() => iteration(page), { timeout: 12_000 }).toBe('5');
 }
 
+const transitionsSettled = page => page.evaluate(async () => {
+  await document.fonts.ready;
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await Promise.all(
+    document.getAnimations()
+      .filter(animation => animation instanceof CSSTransition)
+      .map(animation => animation.finished.catch(() => null)),
+  );
+});
+
 test('no console errors, no third-party requests, no sideways scroll', async ({ page }) => {
   const errors = [];
   const external = [];
@@ -20,7 +30,7 @@ test('no console errors, no third-party requests, no sideways scroll', async ({ 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await ready(page);
-  await page.waitForTimeout(800);
+  await transitionsSettled(page);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
