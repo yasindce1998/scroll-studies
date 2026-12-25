@@ -1837,7 +1837,7 @@ export function createScene(svg: SVGSVGElement) {
 ```
 
 ## File: `src/style.css`
-SHA-256: `36a3fc19f78cbda811be5665c8072a9b248c6641533548636d484aaebdd7c8cb`
+SHA-256: `906c972859b24d1a761aa0ce475d70e3248dcc002276bfa9ba1da844df97c7d8`
 
 ```css
 :root {
@@ -2093,11 +2093,15 @@ h1 .accent { color: var(--yellow); }
 
 .pill {
   position: fixed; left: 20px; bottom: 20px; z-index: 7; padding: 8px 12px; border-radius: 6px;
-  background: #fff; color: #111; text-decoration: none; font: 12px var(--mono); letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+  background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9); text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  opacity: 1; translate: 0 0;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
-.pill { opacity: 1; translate: 0 0; transition: none; }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (max-width: 760px) and (min-height: 481px) {

@@ -29860,7 +29860,7 @@ void main() {
 ```
 
 ## File: `src/style.css`
-SHA-256: `119eecd35304386b002acc673f3e9e7ab7e86e5fd8d5d4bee7b2f093c048ca56`
+SHA-256: `4e93e05555eae5221910833152ce5dd7e3668937e6cd5d5adcf17bd38b26f3bc`
 
 ```css
 @font-face {
@@ -30030,11 +30030,16 @@ body {
   bottom: 22px;
   left: 50%;
   translate: -50% 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 17, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   font: 11px/1 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   white-space: nowrap;
-  text-shadow: 0 0 6px var(--color-night), 0 0 2px var(--color-night);
   transition-delay: 0.5s;
 }
 
@@ -30043,7 +30048,7 @@ body {
 .page[data-phase="ready"] .logo:focus-visible { opacity: 1; }
 .page[data-phase="ready"] .name,
 .page[data-phase="ready"] .tagline { opacity: 1; translate: 0 -50%; }
-.page[data-phase="ready"] .hint { opacity: 0.45; translate: -50% 0; }
+.page[data-phase="ready"] .hint { opacity: 0.82; translate: -50% 0; }
 
 .pill {
   position: fixed;
@@ -30052,14 +30057,19 @@ body {
   left: 20px;
   padding: 8px 12px;
   border-radius: 6px;
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   font: 12px var(--font-mono);
   letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px #0006;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .pill:focus-visible { outline: 2px solid var(--color-tech); outline-offset: 3px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
@@ -30089,7 +30099,7 @@ body {
 ```
 
 ## File: `tests/motion.spec.mjs`
-SHA-256: `44bd5cf4590dd0d1992f017b3b60431984fa68b83b108e5e969bdd393a23e2bc`
+SHA-256: `03a8a818d243cbf0f4733c91d0be9f3a91fe1516656bde058a73cbb14423552f`
 
 ```javascript
 import { expect, test } from '@playwright/test';
@@ -30180,7 +30190,7 @@ test('the entrance assembles the bust and the text appears once it is under way'
   await expect.poll(() => num(page, 'data-assemble')).toBe(1);
   await expect(page.locator('.logo')).toHaveCSS('opacity', '0.9');
   await expect(page.locator('h1')).toHaveCSS('opacity', '1');
-  await expect(page.locator('.hint')).toHaveCSS('opacity', '0.45');
+  await expect(page.locator('.hint')).toHaveCSS('opacity', '0.82');
   await expect(page.locator('#loader')).toHaveCSS('opacity', '0');
   await expect(page.locator('.page')).toHaveCSS('cursor', 'none');
 });

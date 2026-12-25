@@ -165,11 +165,16 @@ body {
   bottom: 22px;
   left: 50%;
   translate: -50% 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 17, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   font: 11px/1 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   white-space: nowrap;
-  text-shadow: 0 0 6px var(--color-night), 0 0 2px var(--color-night);
   transition-delay: 0.5s;
 }
 
@@ -178,7 +183,7 @@ body {
 .page[data-phase="ready"] .logo:focus-visible { opacity: 1; }
 .page[data-phase="ready"] .name,
 .page[data-phase="ready"] .tagline { opacity: 1; translate: 0 -50%; }
-.page[data-phase="ready"] .hint { opacity: 0.45; translate: -50% 0; }
+.page[data-phase="ready"] .hint { opacity: 0.82; translate: -50% 0; }
 
 .pill {
   position: fixed;
@@ -187,14 +192,19 @@ body {
   left: 20px;
   padding: 8px 12px;
   border-radius: 6px;
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   font: 12px var(--font-mono);
   letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px #0006;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .pill:focus-visible { outline: 2px solid var(--color-tech); outline-offset: 3px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 

@@ -6466,7 +6466,7 @@ setTimeout(() => {
 ```
 
 ## File: `src/style.css`
-SHA-256: `c74382cc79536dc9d55dbc674210084f8ed18e4d2f0c22580b3bc088058bdf73`
+SHA-256: `b78727df7abc845e84046cabe313567ec5bf8e255857365071cc2df2a4438d83`
 
 ```css
 @font-face {
@@ -6804,10 +6804,14 @@ h1 .mark { position: relative; font-style: italic; color: var(--coral); white-sp
 
 .pill {
   position: fixed; z-index: 50; bottom: 20px; left: 20px; padding: 8px 12px; border-radius: 6px;
-  background: #fff; color: #111; text-decoration: none; font: 12px var(--mono); letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+  background: rgba(255, 255, 255, 0.72); color: #1b1a17; text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 0.04em; border: 1px solid rgba(27, 26, 23, 0.14);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(27, 26, 23, 0.3);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.94); border-color: rgba(27, 26, 23, 0.26); color: #111; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (max-width: 1180px) and (min-width: 901px) {

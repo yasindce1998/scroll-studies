@@ -2948,7 +2948,7 @@ export function playRun(index: number): Run {
 ```
 
 ## File: `src/style.css`
-SHA-256: `240ade8da2acb0ffc556011420abe7c0095ec2bf0d03985ad69f2f12fdf302a0`
+SHA-256: `c5c637ed4ad8bdb6192e99851c90cfea69f4e0585bc31ebc2b6aa8b5a92f036c`
 
 ```css
 @font-face {
@@ -3216,10 +3216,14 @@ h1 .line > span { display: inline-block; }
 
 .pill {
   position: fixed; z-index: 7; bottom: 20px; left: 20px; padding: 8px 12px; border-radius: 6px;
-  background: #fff; color: #111; text-decoration: none; font: 12px var(--mono); letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+  background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9); text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .pill:focus-visible { outline: 3px solid #ffb02e; outline-offset: 3px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 

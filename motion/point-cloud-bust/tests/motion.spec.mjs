@@ -86,7 +86,7 @@ test('the entrance assembles the bust and the text appears once it is under way'
   await expect.poll(() => num(page, 'data-assemble')).toBe(1);
   await expect(page.locator('.logo')).toHaveCSS('opacity', '0.9');
   await expect(page.locator('h1')).toHaveCSS('opacity', '1');
-  await expect(page.locator('.hint')).toHaveCSS('opacity', '0.45');
+  await expect(page.locator('.hint')).toHaveCSS('opacity', '0.82');
   await expect(page.locator('#loader')).toHaveCSS('opacity', '0');
   await expect(page.locator('.page')).toHaveCSS('cursor', 'none');
 });
