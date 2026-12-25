@@ -22,6 +22,15 @@ try {
     await page.waitForLoadState('domcontentloaded');
     if (route.url.includes('/motion/')) {
       await page.waitForSelector('main.page[data-phase="ready"]', { timeout: 60000 });
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await Promise.all(
+          document.getAnimations()
+            .filter(animation => animation instanceof CSSTransition)
+            .map(animation => animation.finished.catch(() => null)),
+        );
+      });
     }
     await page.addScriptTag({ path: axePath });
     const results = await page.evaluate(() => window.axe.run(document, {

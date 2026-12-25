@@ -45,6 +45,7 @@ try {
   await expect(results).toHaveText('1 site');
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(results).toHaveText(`${SITES} sites`);
+  await expect(page.getByRole('button', { name: 'Clear filters' })).toBeDisabled();
   await expect(page).toHaveURL(gallery);
 
   // Only Chromium has clipboard permissions to grant; Playwright rejects them for Firefox and WebKit.
