@@ -1941,7 +1941,7 @@ export function sha256(text: string): string {
 ```
 
 ## File: `src/style.css`
-SHA-256: `9d21d0a3859d8091c64263cef472c8dc9bb5b7163ea3b55aa7fb15cfde6f8c75`
+SHA-256: `68bad047954e1937e3cff2edc87a9aa31dccb8feb3ec0d1d2270dfce83fcae4e`
 
 ```css
 :root {
@@ -2200,10 +2200,14 @@ h1 .ln { display: block; white-space: nowrap; }
 
 .pill {
   position: fixed; z-index: 7; bottom: 20px; left: 20px; padding: 8px 12px; border-radius: 6px;
-  background: #fff; color: #111; text-decoration: none; font: 12px var(--mono); letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+  background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9); text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (max-width: 899px) and (min-height: 561px) {

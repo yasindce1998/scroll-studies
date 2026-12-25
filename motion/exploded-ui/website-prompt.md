@@ -1660,7 +1660,7 @@ setTimeout(() => {
 ```
 
 ## File: `src/style.css`
-SHA-256: `864f54aa1fbcd4ab22cd63c809083863d6727e963694a91450bef57623e7f812`
+SHA-256: `5d73968f8ba0fcbca31eccd9c19e217d276f18a61087573b1f81d2cea2757fc8`
 
 ```css
 :root {
@@ -1820,7 +1820,7 @@ h1 {
 .legend button:hover { background: #ffffff0d; }
 .legend button:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .legend button[aria-pressed="true"] { background: #ffffff12; border-color: var(--line); }
-.legend .n { font: 11px var(--mono); color: var(--muted); }
+.legend .n { font: 11px var(--mono); color: #9ea4bd; }
 .legend .t { position: static; font-size: 14px; letter-spacing: -0.01em; color: var(--paper); }
 .legend li::before { content: none; }
 .legend li { position: relative; }
@@ -1849,14 +1849,18 @@ h1 {
 #spread::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 0; }
 #spread::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 0; }
 
-.hint { left: 50%; bottom: 22px; translate: -50% 10px; white-space: nowrap; font: 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; transition-delay: 0.6s; }
+.hint { left: 50%; bottom: 22px; translate: -50% 10px; white-space: nowrap; font: 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #a7adc4; transition-delay: 0.6s; }
 
 .pill {
   position: fixed; z-index: 7; bottom: 20px; left: 20px; padding: 8px 12px; border-radius: 6px;
-  background: #fff; color: #111; text-decoration: none; font: 12px var(--mono); letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+  background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9); text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (max-width: 1100px) {

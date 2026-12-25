@@ -4528,7 +4528,7 @@ export class Monitor {
 ```
 
 ## File: `src/style.css`
-SHA-256: `726b3dbfa6cc3f5a2a14f33877afc9da408427406598242e287219aaf90f2033`
+SHA-256: `364e3fd18bc4d76e0eed47606d1b6fae01239d5e32a2793e4406e872e560ee9f`
 
 ```css
 @font-face {
@@ -4725,10 +4725,11 @@ h1 {
   transition: background 0.25s var(--ease), border-color 0.25s var(--ease), opacity 0.25s var(--ease);
 }
 .btn:focus-visible, .card:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
-.btn:disabled { opacity: 0.32; cursor: not-allowed; }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; }
 .btn.primary { background: var(--signal); color: #0b0c0e; border: 1px solid var(--signal); }
 .btn.primary:not(:disabled):hover { background: #ff6a5f; }
 .btn.ghost { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+.btn.ghost:disabled { border-color: #ffffff2e; }
 .btn.ghost:not(:disabled):hover { border-color: #ffffff59; }
 .hint { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
@@ -4768,7 +4769,8 @@ h1 {
   position: absolute; inset: 0; border-radius: 16px; transform-style: preserve-3d;
   transition: transform 0.8s var(--ease);
 }
-.card[aria-pressed="true"] .flip { transform: rotateY(180deg); }
+.card[aria-pressed="true"] .flip,
+.page[data-state="healthy"] .flip { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px;
   padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line);
@@ -4790,6 +4792,8 @@ h1 {
 }
 .chip svg { width: 10px; height: 10px; flex: none; }
 .chip.ok { background: var(--mint); color: #0b0c0e; border-color: transparent; }
+.page[data-state="healthy"] .face.back .chip.ok { font-size: 0; gap: 5px; }
+.page[data-state="healthy"] .face.back .chip.ok::after { content: 'OK'; font-size: 10.5px; }
 .slot[data-status="checking"] .face.front .chip { color: var(--mint); border-color: #4fe3c199; }
 .name { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--paper); }
 
@@ -4812,10 +4816,14 @@ h1 {
 
 .pill {
   position: fixed; z-index: 7; bottom: 20px; left: 20px; padding: 8px 12px; border-radius: 6px;
-  background: #fff; color: #111; text-decoration: none; font: 12px var(--mono); letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+  background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9); text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .pill:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 

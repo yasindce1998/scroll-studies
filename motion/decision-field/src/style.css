@@ -70,7 +70,7 @@ h1 span {
 }
 .tagline { margin: 22px 0 0; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.4; color: var(--ink); letter-spacing: -0.01em; }
 .copy .hint {
-  position: static; margin: 26px 0 0; max-width: 28ch; font-size: 13px; line-height: 1.55; color: var(--muted);
+  position: static; margin: 26px 0 0; max-width: 28ch; font-size: 13px; line-height: 1.55; color: #b4aecf;
   opacity: 1; translate: none;
 }
 
@@ -129,8 +129,8 @@ h1 span {
 #mistakes[aria-pressed="true"] { background: #ffb42e1f; border-color: #ffb42e88; color: #ffd98a; }
 .actions button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-.key { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
-.key li { display: flex; align-items: center; gap: 8px; font: 10px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.key { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.key li { display: flex; align-items: center; gap: 7px; font: 10px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: #b4aecf; }
 .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .dot.pos { background: #f7f3ff; }
 .dot.neg { background: #14082c; box-shadow: inset 0 0 0 1px #f3f0fb; }
@@ -148,10 +148,14 @@ h1 span {
 
 .pill {
   position: fixed; z-index: 7; bottom: 20px; left: 20px; padding: 8px 12px; border-radius: 6px;
-  background: #fff; color: #111; text-decoration: none; font: 12px var(--mono); letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px #1111111a, 0 10px 24px -12px #0006;
+  background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.9); text-decoration: none;
+  font: 12px var(--mono); letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
   animation: rise 0.6s var(--ease) 4s both;
 }
+.pill:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
 .pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
