@@ -97,7 +97,7 @@ Other errors: pressing a card outside an outage, or out of order, leaves the sta
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/outage-pulse/website-prompt.md ./rebuilds/outage-pulse` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -255,7 +255,7 @@ SHA-256: `a34001617af84efaccbf0dd688e69c31564dfc93b435f4c8f208761ea582a31c`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `08db8c8d7d23e883348f03c81dff7b7706e6376a5fc4e419b307f185224bdc90`
+SHA-256: `cf696364feb32fe1d0337fb7d6a58f678fa98a87a5bdbbd4f2bee21c4fb21816`
 
 ```json
 {
@@ -273,7 +273,7 @@ SHA-256: `08db8c8d7d23e883348f03c81dff7b7706e6376a5fc4e419b307f185224bdc90`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1483,7 +1483,7 @@ SHA-256: `08db8c8d7d23e883348f03c81dff7b7706e6376a5fc4e419b307f185224bdc90`
 ```
 
 ## File: `package.json`
-SHA-256: `97db2a500eb5ea4432feb5a1ed97784d7becb33d476b370c1d691a3b0d79f835`
+SHA-256: `f1061cff3172b25f8bb156862aa73d8490af56196641658732865d0b45f2db45`
 
 ```json
 {
@@ -1491,7 +1491,7 @@ SHA-256: `97db2a500eb5ea4432feb5a1ed97784d7becb33d476b370c1d691a3b0d79f835`
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.10.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",

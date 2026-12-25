@@ -11,7 +11,7 @@ The project is an editable sample portfolio. Identity, contact, and project copy
 ## Build and verify
 
 1. Extract every file below. If the companion extractor is available, run `python3 tools/rebuild.py portfolios/ui-ux/website-prompt.md ./rebuilds/ui-ux` from the repository root, then enter the new directory. The extractor verifies every SHA-256. The prompt can also be used on its own by writing each block.
-2. Use Node.js 26.10.0 and npm 11.19.1, then run `npm ci`, `npm run lint`, and `npm run build`.
+2. Use Node.js 22+ and npm, then run `npm ci`, `npm run lint`, and `npm run build`.
 3. Install the pinned test browser with `npx playwright install chromium` if it is not cached. Run `npm test`; the suite starts a production preview on port 4173 (`PORT` can select a different port for tests). For manual inspection run `npm run preview`.
 4. Use the included headless Chromium baselines at device scale 1. For a platform with different system fonts, report visual discrepancies separately; don't regenerate the supplied screenshots as a substitute for checking them.
 5. Optional cross-browser verification: install with `npx playwright install firefox webkit`, then run `BROWSER=firefox npm test` and `BROWSER=webkit npm test`. Both configurations run the behavior and layout checks. Screenshot assertions use Chromium only.
@@ -46,7 +46,7 @@ SHA-256: `42273619ab0cf65c82c59cfb7fe5369d34cb9e70069fd7421292c4cc55af9b36`
 ```
 
 ## File: `package.json`
-SHA-256: `77479bf50d35725b2d05fe51af1dfc3771ed37a6645dc083ee6452cc62300aab`
+SHA-256: `18a9f0aa7eb2416b184e7054e3e3dfd20f24baa8ab23f2d35c708f7bb69fc84d`
 
 ```json
 {
@@ -55,7 +55,7 @@ SHA-256: `77479bf50d35725b2d05fe51af1dfc3771ed37a6645dc083ee6452cc62300aab`
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26.10.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -80,7 +80,7 @@ SHA-256: `77479bf50d35725b2d05fe51af1dfc3771ed37a6645dc083ee6452cc62300aab`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `fd72f8639542c7abd95f9ac2edbee5785720999e1da67e65edc55173d79edb26`
+SHA-256: `7bb84ee32526e3671930b832e4cbd6d9a13f5b7f287d3a53b82dbbe9ffc9fdfc`
 
 ```json
 {
@@ -104,7 +104,7 @@ SHA-256: `fd72f8639542c7abd95f9ac2edbee5785720999e1da67e65edc55173d79edb26`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {

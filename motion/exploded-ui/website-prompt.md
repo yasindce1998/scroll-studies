@@ -64,7 +64,7 @@ With `prefers-reduced-motion: reduce` the page is ready at once, the spread star
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/exploded-ui/website-prompt.md ./rebuilds/exploded-ui` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -248,7 +248,7 @@ SHA-256: `773a08bc8b81fe6108cf43caf160efadc97a497ca9a35b6777daf9ee86b96b7e`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `bdbf668c27a24a64befff853e7869d9343570049ead9cab9bb6ea0f09f2102df`
+SHA-256: `d2b89c871dd19e95ae146d3a378f96b2bc0e815cbdb655ba94c8a51656b1ddac`
 
 ```json
 {
@@ -266,7 +266,7 @@ SHA-256: `bdbf668c27a24a64befff853e7869d9343570049ead9cab9bb6ea0f09f2102df`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1476,7 +1476,7 @@ SHA-256: `bdbf668c27a24a64befff853e7869d9343570049ead9cab9bb6ea0f09f2102df`
 ```
 
 ## File: `package.json`
-SHA-256: `e3086999c4c16398793b460addca1dfd6e12d98a538414495eb8ddeea0ccc0c4`
+SHA-256: `f22f58d8982fd141bb62bae4bf372456ca5dce8e73bf9537fd7b98b9ef0a875c`
 
 ```json
 {
@@ -1484,7 +1484,7 @@ SHA-256: `e3086999c4c16398793b460addca1dfd6e12d98a538414495eb8ddeea0ccc0c4`
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.10.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",

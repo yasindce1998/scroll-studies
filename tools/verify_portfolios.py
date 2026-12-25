@@ -3,44 +3,17 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import os
 from pathlib import Path
 import re
 import shutil
-import socket
-import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from _runner import build, free_port, run
 from package_portfolios import CATALOG, PORTFOLIOS, assemble
 from rebuild import extract
 
 REFERENCES = ('1440x900-hero.png', '1440x900-scene.png', '390x844-demo.png')
-
-
-def run(directory: Path, *command: str, port: int | None = None, browser: str | None = None) -> str:
-    env = dict(os.environ)
-    if port is not None:
-        env['PORT'] = str(port)
-    if browser is not None:
-        env['BROWSER'] = browser
-    result = subprocess.run(command, cwd=directory, env=env, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, text=True, check=False)
-    if result.returncode:
-        raise RuntimeError(f'{directory.name}: {" ".join(command)} failed\n{result.stdout}')
-    return result.stdout
-
-
-def free_port() -> int:
-    with socket.socket() as listener:
-        listener.bind(('127.0.0.1', 0))
-        return listener.getsockname()[1]
-
-
-def build(project: Path, offline: bool) -> None:
-    run(project, 'npm', 'ci', '--no-audit', '--no-fund', *(['--offline'] if offline else []))
-    run(project, 'npm', 'run', 'lint')
-    run(project, 'npm', 'run', 'build')
 
 
 def verify(role: str, capture: bool, refresh: bool, offline: bool, browser: str, audit: bool) -> str:
@@ -54,7 +27,7 @@ def verify(role: str, capture: bool, refresh: bool, offline: bool, browser: str,
             capture_project = root / 'capture'
             extract(root / 'website-prompt.md', capture_project)
             build(capture_project, offline)
-            run(capture_project, 'npm', 'run', 'capture', port=free_port(), browser='chromium')
+            run(capture_project, 'npm', 'run', 'capture', PORT=free_port(), BROWSER='chromium')
             release.mkdir()
             reference = release / 'reference'
             reference.mkdir(exist_ok=True)
@@ -95,7 +68,7 @@ def verify(role: str, capture: bool, refresh: bool, offline: bool, browser: str,
                 raise ValueError('Published prompt is out of sync with its source')
             return f'{role}: {count} verified files'
         build(clean, offline)
-        result = run(clean, 'npm', 'test', port=free_port(), browser=browser)
+        result = run(clean, 'npm', 'test', PORT=free_port(), BROWSER=browser)
         if capture or refresh:
             shutil.copytree(release, target, dirs_exist_ok=True)
         summary = next((line.strip() for line in reversed(result.splitlines()) if ' passed' in line), 'tests passed')

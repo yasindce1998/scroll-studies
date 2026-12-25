@@ -1,0 +1,10 @@
+{
+  "name": "scroll-studies-gallery-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}

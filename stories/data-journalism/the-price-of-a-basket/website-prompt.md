@@ -20,7 +20,7 @@ Inspect prices by item, then change the quantities to see how they affect the to
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py stories/data-journalism/the-price-of-a-basket/website-prompt.md ./rebuilds/the-price-of-a-basket` from the collection root, or create the files from the fenced blocks below. Copy the text exactly; decode `base64` blocks into raw bytes. Every block carries a SHA-256. No runtime asset download is required.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
 3. Run `npx playwright install chromium` if required, then `npm test`. `PORT=4174 npm test` selects another port. The test suite checks layout down to 320 px, narrow and reduced-motion alternatives, keyboard operation, and forward/reverse scroll. Chromium compares the three included Linux baselines.
 4. Optional: `npx playwright install firefox webkit`, then `BROWSER=firefox npm test` and `BROWSER=webkit npm test` for behavior and layout without the Chromium screenshots. On supported Linux distributions use `npx playwright install-deps firefox webkit` if libraries are unavailable.
 
@@ -816,7 +816,7 @@ SHA-256: `2475db5d837c394d0c9a6b9283c863ab87b2888c25cbc7761482f2c19b57b331`
 ```
 
 ## File: `package.json`
-SHA-256: `f4b50ac18ce81efea7fdea0bda65ae1753dda5996bc09d50b09b38c2e7f72607`
+SHA-256: `4f9d9a6a82a184a0e605a113a376a3c5f8f139e87285eb8d3cb52f7561a43475`
 
 ```json
 {
@@ -825,7 +825,7 @@ SHA-256: `f4b50ac18ce81efea7fdea0bda65ae1753dda5996bc09d50b09b38c2e7f72607`
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26.10.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -850,7 +850,7 @@ SHA-256: `f4b50ac18ce81efea7fdea0bda65ae1753dda5996bc09d50b09b38c2e7f72607`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `fb5d327577e6274473070a6f52b43c73afa2682e81f96068f222992bf166792d`
+SHA-256: `f8324d859a5eb492c9bb421c248dd90a937966d1559a72a2402f213626a1fccf`
 
 ```json
 {
@@ -874,7 +874,7 @@ SHA-256: `fb5d327577e6274473070a6f52b43c73afa2682e81f96068f222992bf166792d`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {

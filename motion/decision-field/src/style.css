@@ -82,7 +82,7 @@ h1 span {
 }
 .page[data-phase="ready"] .side { translate: 0 -50%; }
 
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-radius: 10px; overflow: hidden; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; background: var(--line); border-radius: 10px; overflow: hidden; }
 .stat { margin: 0; padding: 12px 12px 13px; background: #0c0a1a; }
 .stat dt { font: 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .stat dt .short { display: none; }

@@ -118,7 +118,7 @@ These links open the desktop hero for each edition. The same `reference/` folder
 
 The shortest route is **Download source** in the [gallery](https://yasindce1998.github.io/scroll-studies/). Unzip the project, then run `npm ci` and `npm run dev` from its folder. Each ZIP includes a quickstart and the same source, lockfile, checks, and reference screenshots as its Markdown prompt.
 
-From a local clone, using Python 3.10+ (CI runs 3.12), Node 26.10.0, and npm 11.19.1. The same extractor works with any prompt in either collection:
+From a local clone, using Python 3.10+ (CI runs 3.12), Node 22+ (Node 26.10.0 for `full-stack`'s SQLite server), and npm. The same extractor works with any prompt in either collection:
 
 ```sh
 python3 tools/rebuild.py stories/fashion-textiles/cut-on-the-bias/website-prompt.md rebuilds/cut-on-the-bias

@@ -20,7 +20,7 @@ Show canopy, measured air temperature, or both for the same monitored blocks. Th
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py stories/data-journalism/where-the-shade-ends/website-prompt.md ./rebuilds/where-the-shade-ends` from the collection root, or create the files from the fenced blocks below. Copy the text exactly; decode `base64` blocks into raw bytes. Every block carries a SHA-256. No runtime asset download is required.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
 3. Run `npx playwright install chromium` if required, then `npm test`. `PORT=4174 npm test` selects another port. The test suite checks layout down to 320 px, narrow and reduced-motion alternatives, keyboard operation, and forward/reverse scroll. Chromium compares the three included Linux baselines.
 4. Optional: `npx playwright install firefox webkit`, then `BROWSER=firefox npm test` and `BROWSER=webkit npm test` for behavior and layout without the Chromium screenshots. On supported Linux distributions use `npx playwright install-deps firefox webkit` if libraries are unavailable.
 
@@ -747,7 +747,7 @@ SHA-256: `21112ea96af10e282cc07e91b5a47fdd9b7a06e0144ff8391a102c0816397624`
 ```
 
 ## File: `package.json`
-SHA-256: `a0aeea7a8a6bad389699aa5d0893e895a8a138e3b989b816e2ff1bc8a53a4e03`
+SHA-256: `db0d93259a7affd79689872457157305e595b003e9dc46df6d8e112647fe5492`
 
 ```json
 {
@@ -756,7 +756,7 @@ SHA-256: `a0aeea7a8a6bad389699aa5d0893e895a8a138e3b989b816e2ff1bc8a53a4e03`
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26.10.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -781,7 +781,7 @@ SHA-256: `a0aeea7a8a6bad389699aa5d0893e895a8a138e3b989b816e2ff1bc8a53a4e03`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `f3a27fce3052a313f9a3a7ca3a9e4c52d7637a61b0d2debf6dccec0fe51d4300`
+SHA-256: `cdf628e14e3fb829fdec28cd993ee8af9bbb81cc6019eb8c22b8de7c58280f21`
 
 ```json
 {
@@ -805,7 +805,7 @@ SHA-256: `f3a27fce3052a313f9a3a7ca3a9e4c52d7637a61b0d2debf6dccec0fe51d4300`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {

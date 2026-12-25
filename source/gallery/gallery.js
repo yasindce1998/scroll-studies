@@ -3,13 +3,18 @@ const filters = document.querySelector('#filters');
 const query = document.querySelector('#query');
 const group = document.querySelector('#group');
 const label = document.querySelector('#label');
+const feature = document.querySelector('#feature');
 const results = document.querySelector('#results');
 const collections = [...document.querySelectorAll('.collection')].map(section => ({
   section,
-  cards: [...section.querySelectorAll('.card')].map(element => ({
-    element,
-    searchText: `${element.dataset.label} ${element.querySelector('h3').textContent} ${element.querySelector('.description').textContent}`.toLowerCase(),
-  })),
+  cards: [...section.querySelectorAll('.card')].map(element => {
+    const tags = (element.dataset.tags || '').split('|').filter(Boolean);
+    return {
+      element,
+      tags,
+      searchText: `${element.dataset.label} ${tags.join(' ')} ${element.querySelector('h3').textContent} ${element.querySelector('.description').textContent}`.toLowerCase(),
+    };
+  }),
 }));
 
 function enablePromptCopy(card) {
@@ -66,9 +71,11 @@ function readFiltersFromURL() {
   const q = params.get('q');
   const g = params.get('group');
   const l = params.get('label');
+  const f = params.get('feature');
   if (q !== null) query.value = q;
   if (g !== null && [...group.options].some(option => option.value === g)) group.value = g;
   if (l !== null && [...label.options].some(option => option.value === l)) label.value = l;
+  if (f !== null && [...feature.options].some(option => option.value === f)) feature.value = f;
 }
 
 function writeFiltersToURL() {
@@ -76,6 +83,7 @@ function writeFiltersToURL() {
   if (query.value.trim()) params.set('q', query.value.trim());
   if (group.value) params.set('group', group.value);
   if (label.value) params.set('label', label.value);
+  if (feature.value) params.set('feature', feature.value);
   const search = params.toString();
   const next = `${location.pathname}${search ? `?${search}` : ''}${location.hash}`;
   if (next !== `${location.pathname}${location.search}${location.hash}`) {
@@ -93,9 +101,10 @@ function update(syncURL = true) {
   let count = 0;
   for (const { section, cards } of collections) {
     let visible = 0;
-    for (const { element, searchText } of cards) {
+    for (const { element, tags, searchText } of cards) {
       const matches = (!group.value || group.value === element.dataset.group)
         && (!label.value || label.value === `${element.dataset.group}:${element.dataset.label}`)
+        && (!feature.value || tags.includes(feature.value))
         && words.every(word => searchText.includes(word));
       element.hidden = !matches;
       if (matches) visible++;
@@ -114,6 +123,7 @@ filters.addEventListener('reset', event => {
   query.value = '';
   group.value = '';
   label.value = '';
+  feature.value = '';
   update(true);
 });
 for (const link of document.querySelectorAll('nav a[href="#stories"], nav a[href="#portfolios"], nav a[href="#motion"]')) {

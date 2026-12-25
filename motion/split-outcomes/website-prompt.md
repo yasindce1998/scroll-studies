@@ -105,7 +105,7 @@ There are no network requests and no external assets. The page makes no fetches,
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py motion/split-outcomes/website-prompt.md ./rebuilds/split-outcomes` from the collection root, or create each file below from its fenced block. Copy the text exactly. Every block carries a SHA-256.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`, then `npm run dev` or `npm run preview` to look at it.
 3. Run `npx playwright install chromium` if needed, then `npm test`. `PORT=4174 npm test` selects another port, and `BROWSER=firefox npm test` or `BROWSER=webkit npm test` picks another engine. These tests check behavior and layout; there are no screenshot baselines.
 4. Edit the name, role and copy at the top of `index.html` to make it your own.
 
@@ -249,7 +249,7 @@ SHA-256: `faa0aef42c69c56e4130d50292bc5ae17b0a678b9bddfd403d88cfc47316ff9a`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `de6889d98bc8500e807001b6e98ae2c2752d05af197d31aeda1aca3fcb72e19c`
+SHA-256: `c1bacd4d82f1302c56872867e8c766989681e3ecbc616ac7f26e60fc5d0a7a15`
 
 ```json
 {
@@ -267,7 +267,7 @@ SHA-256: `de6889d98bc8500e807001b6e98ae2c2752d05af197d31aeda1aca3fcb72e19c`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
@@ -1477,7 +1477,7 @@ SHA-256: `de6889d98bc8500e807001b6e98ae2c2752d05af197d31aeda1aca3fcb72e19c`
 ```
 
 ## File: `package.json`
-SHA-256: `abf5d73541ad6a601576b75e504e3210c99bca98645cf331e0c52b718d470996`
+SHA-256: `c4761469094d15ca6e56c0ec313f80c497f432bf211b0c3cbb99852ec984f759`
 
 ```json
 {
@@ -1485,7 +1485,7 @@ SHA-256: `abf5d73541ad6a601576b75e504e3210c99bca98645cf331e0c52b718d470996`
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26.10.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "lint": "tsc --noEmit",

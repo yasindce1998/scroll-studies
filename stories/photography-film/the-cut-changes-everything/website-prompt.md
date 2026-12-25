@@ -20,7 +20,7 @@ Compare three arrangements side by side by switching the strip. The controls exp
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py stories/photography-film/the-cut-changes-everything/website-prompt.md ./rebuilds/the-cut-changes-everything` from the collection root, or create the files from the fenced blocks below. Copy the text exactly; decode `base64` blocks into raw bytes. Every block carries a SHA-256. No runtime asset download is required.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
 3. Run `npx playwright install chromium` if required, then `npm test`. `PORT=4174 npm test` selects another port. The test suite checks layout down to 320 px, narrow and reduced-motion alternatives, keyboard operation, and forward/reverse scroll. Chromium compares the three included Linux baselines.
 4. Optional: `npx playwright install firefox webkit`, then `BROWSER=firefox npm test` and `BROWSER=webkit npm test` for behavior and layout without the Chromium screenshots. On supported Linux distributions use `npx playwright install-deps firefox webkit` if libraries are unavailable.
 
@@ -723,7 +723,7 @@ SHA-256: `8cadc037e1f6362e271ab9806b094ca7af17fd525bf837d0631eba4ebbe1cac5`
 ```
 
 ## File: `package.json`
-SHA-256: `b9d142ff183c9269a3f8619e90aecfe9e0d5667b2313bc6aaac9c62d88f738d2`
+SHA-256: `0816db279b1cb5955365d1d8ab9a29025d965b32e4db33cd3bde8e1fc1c37243`
 
 ```json
 {
@@ -732,7 +732,7 @@ SHA-256: `b9d142ff183c9269a3f8619e90aecfe9e0d5667b2313bc6aaac9c62d88f738d2`
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26.10.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -757,7 +757,7 @@ SHA-256: `b9d142ff183c9269a3f8619e90aecfe9e0d5667b2313bc6aaac9c62d88f738d2`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `c899be6adb6cf3aa287b2f7809bc19ccbc446a3475c550be0dae738664666e29`
+SHA-256: `aff137dd6630296f641dcd1d3f8223edf3a8c7f6a8dbd254d50e2ee9ccc93306`
 
 ```json
 {
@@ -781,7 +781,7 @@ SHA-256: `c899be6adb6cf3aa287b2f7809bc19ccbc446a3475c550be0dae738664666e29`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {

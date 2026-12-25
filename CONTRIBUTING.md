@@ -6,7 +6,7 @@
 
 - **Do not edit any `website-prompt.md` by hand.** Every published prompt under `stories/` and `portfolios/` is generated from `source/` by the tools in `tools/`, and every prompt under `motion/` is generated from its own project folder. The same goes for the `package-lock.json` and `reference/` files next to each prompt. Edit the source, then regenerate. The audits fail if a prompt no longer matches its source.
 - **Python 3.10 or newer.** The tools use only the standard library. CI runs Python 3.12, and both `--audit` commands also pass on 3.10.
-- **Node.js 26.10.0 and npm 11.19.1** for anything that builds or tests a site. The audits don't need Node.
+- **Node.js 22+ and npm** for building or testing static sites (**Node.js 26.10.0** for `full-stack`'s SQLite server). The audits don't need Node.
 - **Screenshot baselines are Linux Chromium only.** Chromium is the only browser that compares the three reference PNGs. Firefox and WebKit run only the behavior and layout checks. Capture or compare baselines only on Linux, with the fonts CI uses: install `fonts-dejavu-core fonts-dejavu-mono fonts-ubuntu` and set `FONTCONFIG_FILE=$PWD/.github/fontconfig.xml`. Other platforms render text differently, so don't commit screenshots captured there.
 
 Run every command below from the repository root.

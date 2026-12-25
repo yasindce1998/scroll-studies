@@ -36,6 +36,14 @@ try {
   await page.reload();
   await expect(results).toHaveText('12 sites');
   await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByRole('combobox', { name: 'Feature', exact: true }).selectOption('Animated');
+  await expect(results).toHaveText('6 sites');
+  await expect(page).toHaveURL(/\?feature=Animated$/);
+  await page.getByRole('combobox', { name: 'Feature', exact: true }).selectOption('Web Audio');
+  await expect(results).toHaveText('3 sites');
+  await page.getByRole('combobox', { name: 'Feature', exact: true }).selectOption('Local server');
+  await expect(results).toHaveText('1 site');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(results).toHaveText(`${SITES} sites`);
   await expect(page).toHaveURL(gallery);
 

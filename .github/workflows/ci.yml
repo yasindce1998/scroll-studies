@@ -45,11 +45,22 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - id: scope
+        name: Determine affected projects
+        run: |
+          echo "SCROLL_STUDIES_NM_CACHE=$RUNNER_TEMP/scroll-studies-nm" >> "$GITHUB_ENV"
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            python3 tools/ci_scope.py --base "${{ github.event.pull_request.base.sha }}" --head HEAD --github-output "$GITHUB_OUTPUT"
+          else
+            python3 tools/ci_scope.py --full --github-output "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.scope.outputs.run_stories == 'true' || steps.scope.outputs.run_portfolios == 'true' || steps.scope.outputs.run_motion == 'true'
         with:
           node-version: '26.10.0'
           cache: npm
@@ -58,28 +69,45 @@ jobs:
             source/portfolios/package-lock.json
             motion/*/package-lock.json
       - name: Install browser and system dependencies
+        if: steps.scope.outputs.run_stories == 'true' || steps.scope.outputs.run_portfolios == 'true' || steps.scope.outputs.run_motion == 'true'
         working-directory: source/web
         run: |
           npm ci --no-audit --no-fund
           npx --no-install playwright install --with-deps "$BROWSER"
       - name: Install screenshot fonts
-        if: matrix.browser == 'chromium'
+        if: matrix.browser == 'chromium' && (steps.scope.outputs.run_stories == 'true' || steps.scope.outputs.run_portfolios == 'true')
         run: sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-dejavu-mono fonts-ubuntu
       - name: Set up virtual audio output for Firefox
-        if: matrix.browser == 'firefox'
+        if: matrix.browser == 'firefox' && steps.scope.outputs.run_stories == 'true'
         run: |
           sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=playwright
           pactl set-default-sink playwright
       - name: Verify layouts, interactions, and references
+        if: steps.scope.outputs.run_stories == 'true' || steps.scope.outputs.run_portfolios == 'true' || steps.scope.outputs.run_motion == 'true'
         run: |
           if [[ "$BROWSER" == chromium ]]; then
             export FONTCONFIG_FILE="$GITHUB_WORKSPACE/.github/fontconfig.xml"
           fi
-          python3 tools/build.py --browser "$BROWSER" --jobs 2
-          python3 tools/verify_portfolios.py --browser "$BROWSER" --jobs 2
-          python3 tools/motion.py --browser "$BROWSER" --jobs 2
+          if [[ "${{ steps.scope.outputs.run_stories }}" == "true" ]]; then
+            if [[ "${{ steps.scope.outputs.all_stories }}" == "true" ]]; then
+              python3 tools/build.py --browser "$BROWSER" --jobs 2
+            else
+              if [[ -n "${{ steps.scope.outputs.story_categories }}" ]]; then
+                python3 tools/build.py --browser "$BROWSER" --jobs 2 ${{ steps.scope.outputs.story_categories }}
+              fi
+              if [[ -n "${{ steps.scope.outputs.story_slug_args }}" ]]; then
+                python3 tools/build.py --browser "$BROWSER" --jobs 2 ${{ steps.scope.outputs.story_slug_args }}
+              fi
+            fi
+          fi
+          if [[ "${{ steps.scope.outputs.run_portfolios }}" == "true" ]]; then
+            python3 tools/verify_portfolios.py --browser "$BROWSER" --jobs 2 ${{ steps.scope.outputs.portfolio_args }}
+          fi
+          if [[ "${{ steps.scope.outputs.run_motion }}" == "true" ]]; then
+            python3 tools/motion.py --browser "$BROWSER" --jobs 2 ${{ steps.scope.outputs.motion_args }}
+          fi
 
   gallery:
     name: Build gallery and downloads (${{ matrix.browser }})
@@ -94,28 +122,48 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
+      - id: scope
+        name: Determine affected projects
+        run: |
+          echo "SCROLL_STUDIES_NM_CACHE=$RUNNER_TEMP/scroll-studies-nm" >> "$GITHUB_ENV"
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            python3 tools/ci_scope.py --base "${{ github.event.pull_request.base.sha }}" --head HEAD --github-output "$GITHUB_OUTPUT"
+          else
+            python3 tools/ci_scope.py --full --github-output "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.scope.outputs.run_gallery == 'true'
         with:
           node-version: '26.10.0'
           cache: npm
           cache-dependency-path: |
             source/web/package-lock.json
             source/portfolios/package-lock.json
+            source/gallery/package-lock.json
             motion/*/package-lock.json
-      - run: python3 tools/build_gallery.py --jobs 2
+      - if: steps.scope.outputs.run_gallery == 'true'
+        run: python3 tools/build_gallery.py --jobs 2
       - name: Verify gallery and demo routes
+        if: steps.scope.outputs.run_gallery == 'true'
         run: |
           npm ci --prefix source/web --no-audit --no-fund
           source/web/node_modules/.bin/playwright install --with-deps "$BROWSER"
+          if [[ "$BROWSER" == chromium ]]; then
+            npm ci --prefix source/gallery --no-audit --no-fund
+          fi
           python3 -m http.server 8000 --bind 127.0.0.1 --directory dist &
           server=$!
           trap 'kill "$server"' EXIT
           curl --silent --show-error --fail --retry 5 --retry-connrefused http://127.0.0.1:8000/scroll-studies/ -o /dev/null
           node source/web/gallery-smoke.mjs http://127.0.0.1:8000/scroll-studies/
+          if [[ "$BROWSER" == chromium ]]; then
+            node source/gallery/axe-check.mjs http://127.0.0.1:8000/scroll-studies/
+          fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: matrix.browser == 'chromium' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

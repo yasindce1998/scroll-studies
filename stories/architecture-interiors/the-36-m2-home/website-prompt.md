@@ -24,7 +24,7 @@ Switch arrangements and compare where the middle of the room is used. The contro
 ## Rebuild and verify
 
 1. Use `python3 tools/rebuild.py stories/architecture-interiors/the-36-m2-home/website-prompt.md ./rebuilds/the-36-m2-home` from the collection root, or create the files from the fenced blocks below. Copy the text exactly; decode `base64` blocks into raw bytes. Every block carries a SHA-256. No runtime asset download is required.
-2. In the extracted directory, use Node 26.10.0 and npm 11.19.1. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
+2. In the extracted directory, use Node.js 22+ and npm. Run `npm ci`, `npm run lint`, and `npm run build`. Run `npm run preview` for manual use.
 3. Run `npx playwright install chromium` if required, then `npm test`. `PORT=4174 npm test` selects another port. The test suite checks layout down to 320 px, narrow and reduced-motion alternatives, keyboard operation, and forward/reverse scroll. Chromium compares the three included Linux baselines.
 4. Optional: `npx playwright install firefox webkit`, then `BROWSER=firefox npm test` and `BROWSER=webkit npm test` for behavior and layout without the Chromium screenshots. On supported Linux distributions use `npx playwright install-deps firefox webkit` if libraries are unavailable.
 
@@ -887,7 +887,7 @@ SHA-256: `e7a6f6e06da6f7ec2db04e25b334bec403e8db5def6fe2f33ebcd9a6a0ecdadf`
 ```
 
 ## File: `package.json`
-SHA-256: `790395c1bb4d87a3dec5095b391a9359bc8a0b9e97fc01dfe2bce806b9b48ff6`
+SHA-256: `736afb29ad0a5b222d0cfe5b7612700ec75ed314338c0c93612801cb0918a1d2`
 
 ```json
 {
@@ -896,7 +896,7 @@ SHA-256: `790395c1bb4d87a3dec5095b391a9359bc8a0b9e97fc01dfe2bce806b9b48ff6`
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=26.10.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -921,7 +921,7 @@ SHA-256: `790395c1bb4d87a3dec5095b391a9359bc8a0b9e97fc01dfe2bce806b9b48ff6`
 ```
 
 ## File: `package-lock.json`
-SHA-256: `d8515917cead38c8e73e4ddf96aaf65e64ae1cd5b24a6fd39d9269ff2747712a`
+SHA-256: `259397200a620ef231411817277823564d1c52f5546751c134262464c5669376`
 
 ```json
 {
@@ -945,7 +945,7 @@ SHA-256: `d8515917cead38c8e73e4ddf96aaf65e64ae1cd5b24a6fd39d9269ff2747712a`
         "vite": "6.4.6"
       },
       "engines": {
-        "node": ">=26.10.0"
+        "node": ">=22.0.0"
       }
     },
     "node_modules/@esbuild/aix-ppc64": {
