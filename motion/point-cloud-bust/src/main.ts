@@ -264,8 +264,10 @@ function startFallback(dots: DotData) {
   const point = new Vector3();
   const draw = () => {
     fitCamera();
-    canvas.width = Math.round(innerWidth * dpr);
-    canvas.height = Math.round(innerHeight * dpr);
+    const pixelWidth = Math.round(innerWidth * dpr);
+    const pixelHeight = Math.round(innerHeight * dpr);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     if (!context) return;
     context.fillStyle = NIGHT;
     context.fillRect(0, 0, canvas.width, canvas.height);

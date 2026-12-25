@@ -29310,7 +29310,7 @@ export function buildDots(root: Object3D): DotData {
 ```
 
 ## File: `src/main.ts`
-SHA-256: `8568fbb4bec0dc7505ff1c1fce60ea06760da885d8bb492c41b9374fbea63b98`
+SHA-256: `710c5b11e14839aeba30a6b91989e2e19b53cd57afc2fa002388e4a92022b9fb`
 
 ```typescript
 import './style.css';
@@ -29579,8 +29579,10 @@ function startFallback(dots: DotData) {
   const point = new Vector3();
   const draw = () => {
     fitCamera();
-    canvas.width = Math.round(innerWidth * dpr);
-    canvas.height = Math.round(innerHeight * dpr);
+    const pixelWidth = Math.round(innerWidth * dpr);
+    const pixelHeight = Math.round(innerHeight * dpr);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     if (!context) return;
     context.fillStyle = NIGHT;
     context.fillRect(0, 0, canvas.width, canvas.height);

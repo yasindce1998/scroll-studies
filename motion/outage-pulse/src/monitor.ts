@@ -64,10 +64,15 @@ export class Monitor {
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(rect.width * this.dpr);
     const h = Math.round(rect.height * this.dpr);
-    this.canvas.width = w;
-    this.canvas.height = h;
-    this.trailCanvas.width = w;
-    this.trailCanvas.height = h;
+    if (this.canvas.width !== w) this.canvas.width = w;
+    if (this.canvas.height !== h) this.canvas.height = h;
+    if (this.trailCanvas.width !== w || this.trailCanvas.height !== h) {
+      this.trailCanvas.width = w;
+      this.trailCanvas.height = h;
+    } else {
+      this.trail.setTransform(1, 0, 0, 1, 0, 0);
+      this.trail.clearRect(0, 0, w, h);
+    }
     this.cols = Math.max(GAP * 2, Math.round(rect.width));
     this.wave = new Float32Array(this.cols);
     this.level = new Float32Array(this.cols);

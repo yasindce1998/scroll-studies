@@ -710,7 +710,7 @@ SHA-256: `522e896b252106c707b22e13c1a255d9ec9378643d7fe89f84d143598b93a11e`
 ```
 
 ## File: `src/motion.ts`
-SHA-256: `1af1db572c18444fcd75c44b6046cd7272ddd2dec744c36c8f97ee07f7e9bb43`
+SHA-256: `1610ad0d6d85a7a75e602efc4c048864cc79d66d716363c3f6ee61344599cda7`
 
 ```typescript
 import './motion.css';
@@ -743,6 +743,8 @@ function dots(svg: Element | null) {
 function clear() {
   document.querySelectorAll<SVGPathElement>('[data-draw]').forEach(path => {
     path.removeAttribute('data-draw');
+    path.removeAttribute('pathLength');
+    path.style.removeProperty('--i');
     path.style.removeProperty('stroke-dashoffset');
   });
   document.querySelectorAll<SVGCircleElement>('[data-dot]').forEach(dot => {

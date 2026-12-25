@@ -28,6 +28,8 @@ function dots(svg: Element | null) {
 function clear() {
   document.querySelectorAll<SVGPathElement>('[data-draw]').forEach(path => {
     path.removeAttribute('data-draw');
+    path.removeAttribute('pathLength');
+    path.style.removeProperty('--i');
     path.style.removeProperty('stroke-dashoffset');
   });
   document.querySelectorAll<SVGCircleElement>('[data-dot]').forEach(dot => {

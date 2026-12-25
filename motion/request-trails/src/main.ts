@@ -167,8 +167,10 @@ function layout() {
   W = innerWidth;
   H = innerHeight;
   dpr = Math.min(2, devicePixelRatio || 1);
-  canvas.width = Math.round(W * dpr);
-  canvas.height = Math.round(H * dpr);
+  const pixelWidth = Math.round(W * dpr);
+  const pixelHeight = Math.round(H * dpr);
+  if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+  if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
   canvas.style.width = `${W}px`;
   canvas.style.height = `${H}px`;
 
