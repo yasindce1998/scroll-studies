@@ -4,6 +4,7 @@ const query = document.querySelector('#query');
 const group = document.querySelector('#group');
 const label = document.querySelector('#label');
 const feature = document.querySelector('#feature');
+const clearFilters = filters.querySelector('button[type="reset"]');
 const results = document.querySelector('#results');
 const collections = [...document.querySelectorAll('.collection')].map(section => ({
   section,
@@ -48,13 +49,16 @@ function enablePromptCopy(card) {
       }
       promptLink.hidden = true;
       button.textContent = 'Copied';
+      button.dataset.copied = 'true';
       status.textContent = 'Prompt copied to clipboard.';
       resetTimer = setTimeout(() => {
         button.textContent = defaultLabel;
+        delete button.dataset.copied;
         resetTimer = null;
       }, 2000);
     } catch {
       button.textContent = defaultLabel;
+      delete button.dataset.copied;
       promptLink.hidden = false;
       status.textContent = 'Couldn’t copy. Try again or open the prompt to copy it manually.';
     } finally {
@@ -112,6 +116,7 @@ function update(syncURL = true) {
     section.hidden = visible === 0;
     count += visible;
   }
+  clearFilters.disabled = !(query.value.trim() || group.value || label.value || feature.value);
   results.textContent = count ? `${count} ${count === 1 ? 'site' : 'sites'}` : 'No sites match. Try clearing the filters.';
   if (syncURL) writeFiltersToURL();
 }
